@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="build-id" content="BUILD_TARAMANTA2_V3">
+<meta property="og:title" content="たらまんた2号店｜正面2窓 アート配置検討">
+<meta property="og:image" content="../curated_renders/GEN_07_window_wall_tarama_blue.jpg">
+<title>たらまんた2号店｜正面2窓 アート配置検討</title>
+<style>
+
+  :root {
+    --bg: #0b111e;
+    --card: #131c2e;
+    --border: #2a3b5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #0284c7;
+    --blue-hi: #38bdf8;
+    --green: #059669;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    line-height: 1.5; overflow-x: hidden; -webkit-text-size-adjust: 100%;
+  }
+  .top-nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(11, 17, 30, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
+  }
+  .top-nav a {
+    color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 700;
+    background: #182338; border: 1px solid #2e4266; padding: 7px 13px; border-radius: 999px;
+    min-height: 38px; display: inline-flex; align-items: center;
+  }
+  .top-nav a.active { background: var(--blue); color: #fff; border-color: #7dd3fc; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 12px 12px 60px; }
+  .hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(17px, 4.3vw, 22px); color: #fff; }
+  .hero p { margin: 0; font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    background: #0d1524; border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 9px; font-size: 12px; color: #e2e8f0;
+  }
+  .card {
+    background: var(--card); border: 1px solid #335585; border-radius: 14px;
+    padding: 12px; margin-bottom: 14px;
+  }
+  .seg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  .seg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .seg-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  @media (min-width: 640px) { .seg-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  .seg-btn {
+    background: #172338; color: #e2e8f0; border: 1px solid #2e4266; border-radius: 10px;
+    padding: 9px 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 44px;
+    line-height: 1.25; text-align: center;
+  }
+  .seg-btn.active { background: var(--blue); color: #fff; border-color: #7dd3fc; box-shadow: 0 0 0 1px #7dd3fc; }
+  .btn {
+    background: #1d4ed8; color: #fff; border: none; border-radius: 9px;
+    padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.sec { background: #22324d; border: 1px solid #385078; color: #e2e8f0; }
+  .btn.green { background: var(--green); }
+  .sec-t {
+    font-size: 15px; font-weight: 800; color: #e2e8f0; margin: 16px 0 8px;
+    padding-left: 10px; border-left: 4px solid var(--blue-hi);
+  }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(4, 8, 18, 0.94);
+    z-index: 999; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-inner {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; max-width: 560px; width: 100%; text-align: center;
+  }
+  .modal-inner img { max-width: 100%; max-height: 70vh; border-radius: 8px; display: block; margin: 0 auto 10px; }
+  .modal-msg { font-size: 12.5px; color: #bae6fd; margin-bottom: 10px; }
+  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; object-fit: contain; }
+
+  .sim-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 900px) { .sim-grid { grid-template-columns: 1.45fr 1fr; align-items: start; } }
+  .canvas-box {
+    position: relative; background: #070b14; border: 1px solid #2b3f63; border-radius: 10px; overflow: hidden;
+  }
+  #simCanvas {
+    display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; user-select: none;
+  }
+  .canvas-hint {
+    padding: 7px 10px; font-size: 12px; color: #bae6fd; background: #0f172a;
+    border-top: 1px solid #263653; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .ctrl-card {
+    background: #0f172a; border: 1px solid #263653; border-radius: 10px; padding: 12px;
+  }
+  .field { margin-bottom: 11px; }
+  .field label {
+    display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1;
+    margin-bottom: 4px; font-weight: 700;
+  }
+  .field input[type=range] { width: 100%; accent-color: #38bdf8; height: 28px; cursor: pointer; }
+  .art-strip {
+    display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .art-chip {
+    flex: 0 0 auto; width: 72px; background: #162238; border: 2px solid #283a5c; border-radius: 8px;
+    padding: 4px; cursor: pointer; text-align: center; color: #cbd5e1;
+  }
+  .art-chip.active { border-color: #38bdf8; background: #1c3459; color: #fff; }
+  .art-chip img { width: 100%; height: 48px; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 3px; }
+  .art-chip span { display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .budget-box {
+    margin-top: 10px; background: #0b1322; border: 1px solid #263a5f; border-radius: 9px; padding: 9px 11px; font-size: 12.5px;
+  }
+  .budget-box h4 { margin: 0 0 5px; font-size: 12.5px; color: #7dd3fc; }
+  .b-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #1f304d; }
+  .b-row:last-child { border-bottom: none; }
+  .b-val { color: #fde68a; font-weight: 700; text-align: right; }
+  .share-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  #toast {
+    display: none; margin-top: 8px; padding: 8px 10px; background: #064e3b; border: 1px solid #10b981;
+    border-radius: 8px; font-size: 12.5px; color: #ecfdf5; text-align: center;
+  }
+</style>
+</head>
+<body>
+<!-- BUILD_TARAMANTA2_V3 -->
+<nav class="top-nav">
+  <a href="../window-manta/" class="active">正面2窓（マンタ配置）</a>
+  <a href="../ceiling/">天井・店内全体パターン比較</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>たらまんた2号店｜正面2窓 アート配置検討</h1>
+    <p>窓の間のサイズ感や、壁全面を青クロスにした時の見え方を指で動かして試せます。</p>
+    <div class="chips">
+      <div class="chip">← 左：厨房・トイレ側</div>
+      <div class="chip">部屋奥側 →</div>
+      <div class="chip">窓の間：200 × 235 cm（4.7㎡）</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sim-grid">
+      <div class="canvas-box">
+        <canvas id="simCanvas" width="1152" height="864"></canvas>
+        <div class="canvas-hint">
+          <span>1本指ドラッグ：移動 ／ 2本指ピンチ：サイズ変更</span>
+          <span id="sizeTag" style="color:#fde68a;font-weight:700;">幅 135 cm</span>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="field">
+          <label>① 店内背景を切替</label>
+          <div class="seg-grid-4">
+            <button type="button" class="seg-btn active" id="bg-gen07" onclick="setBg('gen07')">タラマブルー腰壁</button>
+            <button type="button" class="seg-btn" id="bg-iza_a" onclick="setBg('iza_a')">白木ナチュラル</button>
+            <button type="button" class="seg-btn" id="bg-iza_b" onclick="setBg('iza_b')">木目モダン</button>
+            <button type="button" class="seg-btn" id="bg-blank" onclick="setBg('blank')">ブランク壁</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>② マンタ・壁紙スタイル</label>
+          <div class="seg-grid-2">
+            <button type="button" class="seg-btn active" id="wm-frame" onclick="setWinMode('frame')">ひし形白額</button>
+            <button type="button" class="seg-btn" id="wm-full_blue" onclick="setWinMode('full_blue')">壁全面 青クロス＋マンタ</button>
+            <button type="button" class="seg-btn" id="wm-borderless" onclick="setWinMode('borderless')">ひし形フチなし</button>
+            <button type="button" class="seg-btn" id="wm-between_blue" onclick="setWinMode('between_blue')">窓の間のみ青＋マンタ</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>③ 作品を選ぶ</label>
+          <div class="art-strip"><button type="button" class="art-chip" data-art="manta_auto" onclick="pickArt('manta_auto')"><img src="../materials_clean/MAT_02e_manta_circle_soft.png" alt="マンタ（自動）"><span>マンタ（自動）</span></button><button type="button" class="art-chip" data-art="MAT_02a" onclick="pickArt('MAT_02a')"><img src="../materials_clean/MAT_02a_manta_diamond_framed.png" alt="ひし形白額"><span>ひし形白額</span></button><button type="button" class="art-chip" data-art="MAT_02b" onclick="pickArt('MAT_02b')"><img src="../materials_clean/MAT_02b_manta_diamond_borderless.png" alt="ひし形フチ無"><span>ひし形フチ無</span></button><button type="button" class="art-chip" data-art="MAT_02e" onclick="pickArt('MAT_02e')"><img src="../materials_clean/MAT_02e_manta_circle_soft.png" alt="丸抜きマンタ"><span>丸抜きマンタ</span></button><button type="button" class="art-chip" data-art="MAT_01" onclick="pickArt('MAT_01')"><img src="../materials_clean/MAT_01_sunlight_path_pure.png" alt="陽光の途"><span>陽光の途</span></button><button type="button" class="art-chip" data-art="MAT_04" onclick="pickArt('MAT_04')"><img src="../materials_clean/MAT_04_whale_shark_day_mural_clean.jpg" alt="ジンベエ淡青"><span>ジンベエ淡青</span></button><button type="button" class="art-chip" data-art="MAT_06" onclick="pickArt('MAT_06')"><img src="../materials_clean/MAT_06_blue_world_pure.png" alt="青い世界"><span>青い世界</span></button><button type="button" class="art-chip" data-art="MAT_05" onclick="pickArt('MAT_05')"><img src="../materials_clean/MAT_05_full_moon_pure.png" alt="満月の海"><span>満月の海</span></button><button type="button" class="art-chip" data-art="MAT_03" onclick="pickArt('MAT_03')"><img src="../materials_clean/MAT_03_jade_garden_pure.png" alt="翡翠の園"><span>翡翠の園</span></button><button type="button" class="art-chip" data-art="p3307" onclick="pickArt('p3307')"><img src="../yogi_extra_refs/p3307_deepsea_whale_0.jpg" alt="深海の舞"><span>深海の舞</span></button></div>
+        </div>
+
+        <div class="field">
+          <label><span>横幅サイズ</span><span id="wSizeLbl">135 cm</span></label>
+          <input type="range" id="wSizeRng" min="50" max="240" step="5" value="135" oninput="S.wSizeCm=+this.value; renderSim();">
+        </div>
+        <div class="field">
+          <label><span>角度</span><span id="wRotLbl">0°</span></label>
+          <input type="range" id="wRotRng" min="-45" max="45" step="5" value="0" oninput="S.wRot=+this.value; renderSim();">
+        </div>
+        <div class="field">
+          <label><span>濃さ（なじみ具合）</span><span id="wOpLbl">96%</span></label>
+          <input type="range" id="wOpRng" min="40" max="100" step="2" value="96" oninput="S.wOp=+this.value; renderSim();">
+        </div>
+
+        <div class="seg-grid-2">
+          <button type="button" class="seg-btn" onclick="resetCenter()">窓の中央に戻す</button>
+          <button type="button" class="seg-btn active" id="guideBtn" onclick="S.showGuide=!S.showGuide; renderSim();">窓枠ガイド表示</button>
+        </div>
+
+        <div class="budget-box">
+          <h4>実寸・施工面積の目安</h4>
+          <div id="budgetRows"></div>
+        </div>
+
+        <div class="share-bar">
+          <button type="button" class="btn green" onclick="copyShareUrl()">設定URLをコピー</button>
+          <button type="button" class="btn" onclick="openExportModal()">画像を保存</button>
+        </div>
+        <div id="toast">現在の設定URLをコピーしました</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="exportModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-inner">
+    <img id="exportPreview" src="" alt="preview">
+    <div class="modal-msg">スマホの場合は画像を長押しして「写真に保存」できます</div>
+    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+      <a id="exportDlBtn" class="btn green" style="text-decoration:none;" download="taramanta_window_manta.png">ファイルとして保存</a>
+      <button type="button" class="btn sec" onclick="document.getElementById('exportModal').style.display='none'">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BG_MODES = {"gen07": {"label": "タラマブルー腰壁", "src": "../curated_renders/GEN_07_window_wall_tarama_blue.jpg", "wallBottomY": 0.588, "winCenterY": 0.525, "wallPoly": [[0.125, 0.415], [0.795, 0.435], [0.795, 0.588], [0.125, 0.588]], "lWin": [0.372, 0.483, 0.114, 0.1], "rWin": [0.618, 0.488, 0.102, 0.098]}, "iza_a": {"label": "白木ナチュラル", "src": "../izakaya_scenes/IZA_A_01_window_wall.jpg", "wallBottomY": 0.576, "winCenterY": 0.5, "wallPoly": [[0.119, 0.412], [0.795, 0.432], [0.795, 0.576], [0.119, 0.576]], "lWin": [0.372, 0.478, 0.114, 0.095], "rWin": [0.62, 0.486, 0.1, 0.094]}, "iza_b": {"label": "木目モダン", "src": "../izakaya_scenes/IZA_B_01_window_wall.jpg", "wallBottomY": 0.586, "winCenterY": 0.505, "wallPoly": [[0.128, 0.415], [0.798, 0.434], [0.798, 0.586], [0.128, 0.586]], "lWin": [0.372, 0.48, 0.114, 0.098], "rWin": [0.618, 0.487, 0.102, 0.096]}, "blank": {"label": "ブランク壁", "src": "../blank_interiors/BLANK_01_window_wall.jpg", "wallBottomY": 0.6366, "winCenterY": 0.53, "wallPoly": [[0.122, 0.407], [0.801, 0.434], [0.803, 0.6366], [0.118, 0.6366]], "lWin": [0.374, 0.482, 0.112, 0.102], "rWin": [0.619, 0.49, 0.098, 0.098]}};
+const ART_PATHS = {
+  MAT_01: '../materials_clean/MAT_01_sunlight_path_pure.png',
+  MAT_02a: '../materials_clean/MAT_02a_manta_diamond_framed.png',
+  MAT_02b: '../materials_clean/MAT_02b_manta_diamond_borderless.png',
+  MAT_02c: '../materials_clean/MAT_02c_manta_blue_wallpaper_panel.jpg',
+  MAT_02d: '../materials_clean/MAT_02d_ocean_wallpaper_bg.jpg',
+  MAT_02e: '../materials_clean/MAT_02e_manta_circle_soft.png',
+  MAT_03: '../materials_clean/MAT_03_jade_garden_pure.png',
+  MAT_04: '../materials_clean/MAT_04_whale_shark_day_mural_clean.jpg',
+  MAT_05: '../materials_clean/MAT_05_full_moon_pure.png',
+  MAT_06: '../materials_clean/MAT_06_blue_world_pure.png',
+  p3307: '../yogi_extra_refs/p3307_deepsea_whale_0.jpg'
+};
+
+const IMGS = {};
+Object.entries(BG_MODES).forEach(([k, v]) => {
+  const im = new Image(); im.onload = renderSim; im.src = v.src; IMGS['BG_' + k] = im;
+});
+Object.entries(ART_PATHS).forEach(([k, src]) => {
+  const im = new Image(); im.onload = renderSim; im.src = src; IMGS[k] = im;
+});
+
+const S = {
+  bgKey: 'gen07',
+  wMode: 'frame',
+  wArt: 'manta_auto',
+  wSizeCm: 135,
+  wX: 0.5525,
+  wY: 0.525,
+  wRot: 0,
+  wOp: 96,
+  showGuide: true
+};
+
+try {
+  if (location.hash.startsWith('#s=')) {
+    Object.assign(S, JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))));
+  }
+} catch (e) {}
+
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+function clipPoly(c, pts) {
+  c.beginPath();
+  pts.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]));
+  c.closePath(); c.clip();
+}
+
+function setBg(k) {
+  S.bgKey = k;
+  S.wY = BG_MODES[k].winCenterY;
+  renderSim();
+}
+
+function setWinMode(m) {
+  S.wMode = m;
+  S.wArt = 'manta_auto';
+  S.wSizeCm = (m === 'full_blue' || m === 'between_blue') ? 150 : 135;
+  renderSim();
+}
+
+function pickArt(k) {
+  S.wArt = k;
+  renderSim();
+}
+
+function resetCenter() {
+  S.wX = 0.5525;
+  S.wY = BG_MODES[S.bgKey].winCenterY;
+  S.wRot = 0;
+  renderSim();
+}
+
+function syncUI() {
+  Object.keys(BG_MODES).forEach(k => {
+    document.getElementById('bg-' + k)?.classList.toggle('active', S.bgKey === k);
+  });
+  ['frame', 'full_blue', 'borderless', 'between_blue'].forEach(m => {
+    document.getElementById('wm-' + m)?.classList.toggle('active', S.wMode === m);
+  });
+  document.querySelectorAll('.art-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.art === S.wArt);
+  });
+  document.getElementById('wSizeRng').value = S.wSizeCm;
+  document.getElementById('wSizeLbl').textContent = S.wSizeCm + ' cm';
+  document.getElementById('sizeTag').textContent = '幅 ' + S.wSizeCm + ' cm';
+  document.getElementById('wRotRng').value = S.wRot;
+  document.getElementById('wRotLbl').textContent = S.wRot + '°';
+  document.getElementById('wOpRng').value = S.wOp;
+  document.getElementById('wOpLbl').textContent = S.wOp + '%';
+  document.getElementById('guideBtn').classList.toggle('active', S.showGuide);
+}
+
+function renderSim() {
+  syncUI();
+  const cfg = BG_MODES[S.bgKey] || BG_MODES.gen07;
+  const bg = IMGS['BG_' + S.bgKey];
+  if (!bg || !bg.complete || !bg.naturalWidth) return;
+  const W = 1152, H = 864;
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(bg, 0, 0, W, H);
+
+  const pxPerCm = (0.1346 * W) / 200.0;
+  const bx1 = 0.4852 * W, bx2 = 0.6198 * W;
+  const by1 = 0.4220 * H, by2 = cfg.wallBottomY * H;
+
+  const bgTex = IMGS.MAT_02d;
+  if ((S.wMode === 'between_blue' || S.wMode === 'full_blue') && bgTex && bgTex.complete) {
+    ctx.save();
+    if (S.wMode === 'between_blue') {
+      ctx.beginPath(); ctx.rect(bx1, by1, bx2 - bx1, by2 - by1); ctx.clip();
+      ctx.globalAlpha = 0.94;
+      ctx.drawImage(bgTex, bx1 - 6, by1 - 4, (bx2 - bx1) + 12, (by2 - by1) + 8);
+    } else {
+      clipPoly(ctx, cfg.wallPoly.map(p => [p[0] * W, p[1] * H]));
+      ctx.globalAlpha = 0.94;
+      ctx.drawImage(bgTex, 0.115 * W, 0.405 * H, 0.690 * W, (cfg.wallBottomY - 0.402) * H);
+    }
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.24;
+    ctx.drawImage(bg, 0, 0, W, H);
+    ctx.restore();
+
+    if (S.wMode === 'full_blue') {
+      [cfg.lWin, cfg.rWin].forEach(r => {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(r[0] * W, r[1] * H, r[2] * W, r[3] * H); ctx.clip();
+        ctx.drawImage(bg, 0, 0, W, H);
+        ctx.restore();
+      });
+    }
+  }
+
+  let artKey = S.wArt;
+  if (artKey === 'manta_auto') {
+    if (S.wMode === 'frame') artKey = 'MAT_02a';
+    else if (S.wMode === 'borderless') artKey = 'MAT_02b';
+    else artKey = 'MAT_02e';
+  }
+  const artImg = IMGS[artKey];
+  if (artImg && artImg.complete && artImg.naturalWidth) {
+    const drawW = S.wSizeCm * pxPerCm;
+    const drawH = drawW * (artImg.naturalHeight / artImg.naturalWidth);
+    ctx.save();
+    ctx.translate(S.wX * W, S.wY * H);
+    ctx.rotate(S.wRot * Math.PI / 180);
+    ctx.globalAlpha = S.wOp / 100;
+    if (S.wMode === 'frame' || artKey === 'MAT_02a') {
+      ctx.shadowColor = 'rgba(0,0,0,0.42)';
+      ctx.shadowBlur = 12; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 5;
+    }
+    ctx.drawImage(artImg, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.restore();
+  }
+
+  if (S.showGuide) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+    ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.strokeRect(bx1, by1, bx2 - bx1, by2 - by1);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(bx1 + 4, by1 - 24, 150, 20);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('窓の間 200 × 235 cm', bx1 + 10, by1 - 10);
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+    ctx.fillRect(16, 16, 146, 26);
+    ctx.fillRect(W - 134, 16, 118, 26);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('← 厨房・トイレ側', 26, 34);
+    ctx.fillText('部屋奥側 →', W - 120, 34);
+    ctx.restore();
+  }
+
+  const artWcm = Math.round(S.wSizeCm);
+  const artHcm = (artImg && artImg.naturalWidth) ? Math.round(S.wSizeCm * (artImg.naturalHeight / artImg.naturalWidth)) : artWcm;
+  const artArea = ((artWcm / 100) * (artHcm / 100)).toFixed(2);
+  let wallPaperArea = 'なし（アート単体）';
+  if (S.wMode === 'between_blue') wallPaperArea = '4.70 ㎡（窓の間 2.00×2.35m）';
+  if (S.wMode === 'full_blue') wallPaperArea = '約 11.1 ㎡（窓開口除く）';
+  const remW = Math.max(0, Math.round((200 - artWcm) / 2));
+  document.getElementById('budgetRows').innerHTML = `
+    <div class="b-row"><span>配置アート</span><span class="b-val">幅 ${artWcm} × 高 ${artHcm} cm（${artArea} ㎡）</span></div>
+    <div class="b-row"><span>青クロス面</span><span class="b-val">${wallPaperArea}</span></div>
+    <div class="b-row"><span>窓からの左右余白</span><span class="b-val">各 約 ${remW} cm</span></div>
+  `;
+}
+
+const ptrs = new Map();
+let pinchStartDist = 0, pinchStartVal = 0;
+function ptrDist() {
+  const arr = Array.from(ptrs.values());
+  return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+}
+canvas.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
+  if (ptrs.size === 2) {
+    pinchStartDist = ptrDist();
+    pinchStartVal = S.wSizeCm;
+  } else if (ptrs.size === 1) {
+    moveByPoint(e.clientX, e.clientY);
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinchStartDist > 10) {
+    S.wSizeCm = Math.round(Math.max(50, Math.min(240, pinchStartVal * (ptrDist() / pinchStartDist))));
+    renderSim();
+  } else if (ptrs.size === 1) {
+    moveByPoint(e.clientX, e.clientY);
+  }
+});
+canvas.addEventListener('pointerup', e => ptrs.delete(e.pointerId));
+canvas.addEventListener('pointercancel', e => ptrs.delete(e.pointerId));
+
+function moveByPoint(cx, cy) {
+  const rect = canvas.getBoundingClientRect();
+  S.wX = Math.max(0.08, Math.min(0.92, (cx - rect.left) / rect.width));
+  S.wY = Math.max(0.25, Math.min(0.75, (cy - rect.top) / rect.height));
+  renderSim();
+}
+
+function copyShareUrl() {
+  const encoded = encodeURIComponent(btoa(JSON.stringify(S)));
+  const url = location.href.split('#')[0] + '#s=' + encoded;
+  history.replaceState(null, '', '#s=' + encoded);
+  navigator.clipboard?.writeText(url).catch(() => {});
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+
+function openExportModal() {
+  const out = document.createElement('canvas');
+  const cw = canvas.width, ch = canvas.height;
+  out.width = cw; out.height = ch + 54;
+  const octx = out.getContext('2d');
+  octx.drawImage(canvas, 0, 0);
+  octx.fillStyle = '#0f172a'; octx.fillRect(0, ch, cw, 54);
+  octx.fillStyle = '#f8fafc'; octx.font = 'bold 16px sans-serif';
+  octx.fillText('たらまんた2号店｜正面2窓 アート配置', 16, ch + 22);
+  octx.fillStyle = '#fde68a'; octx.font = '14px sans-serif';
+  const rows = Array.from(document.querySelectorAll('#budgetRows .b-row')).map(r => r.innerText.replace(/\n/g, ' ')).slice(0, 2).join(' ｜ ');
+  octx.fillText(rows, 16, ch + 44);
+  const dataUrl = out.toDataURL('image/png');
+  document.getElementById('exportPreview').src = dataUrl;
+  const dl = document.getElementById('exportDlBtn');
+  dl.href = dataUrl;
+  document.getElementById('exportModal').style.display = 'flex';
+}
+
+window.addEventListener('load', renderSim);
+</script>
+</body>
+</html>
