@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noimageindex">
-<meta name="build-id" content="BUILD_TARAMANTA2_V4">
+<meta name="build-id" content="BUILD_TARAMANTA2_V5">
 <meta property="og:title" content="たらまんた2号店｜正面2窓 アート配置検討">
-<meta property="og:image" content="../curated_renders/GEN_07_window_wall_tarama_blue.jpg">
+<meta property="og:image" content="../blank_interiors/BLANK_01_window_wall.jpg">
 <title>たらまんた2号店｜正面2窓 アート配置検討</title>
 <style>
 
@@ -136,7 +136,7 @@
 </style>
 </head>
 <body>
-<!-- BUILD_TARAMANTA2_V4 -->
+<!-- BUILD_TARAMANTA2_V5 -->
 <nav class="top-nav">
   <a href="../window-manta/" class="active">正面2窓（マンタ配置）</a>
   <a href="../ceiling/">天井・店内全体パターン比較</a>
@@ -167,10 +167,10 @@
         <div class="field">
           <label>① 店内背景を切替</label>
           <div class="seg-grid-4">
-            <button type="button" class="seg-btn active" id="bg-gen07" onclick="setBg('gen07')">タラマブルー腰壁</button>
+            <button type="button" class="seg-btn active" id="bg-blank" onclick="setBg('blank')">ブランク壁</button>
+            <button type="button" class="seg-btn" id="bg-gen07" onclick="setBg('gen07')">タラマブルー腰壁</button>
             <button type="button" class="seg-btn" id="bg-iza_a" onclick="setBg('iza_a')">白木ナチュラル</button>
             <button type="button" class="seg-btn" id="bg-iza_b" onclick="setBg('iza_b')">木目モダン</button>
-            <button type="button" class="seg-btn" id="bg-blank" onclick="setBg('blank')">ブランク壁</button>
           </div>
         </div>
 
@@ -258,12 +258,12 @@ Object.entries(ART_PATHS).forEach(([k, src]) => {
 });
 
 const S = {
-  bgKey: 'gen07',
+  bgKey: 'blank',
   wMode: 'frame',
   wArt: 'manta_auto',
   wSizeCm: 135,
   wX: 0.5525,
-  wY: 0.525,
+  wY: 0.530,
   wRot: 0,
   wOp: 96,
   showGuide: true
@@ -331,7 +331,7 @@ function syncUI() {
 
 function renderSim() {
   syncUI();
-  const cfg = BG_MODES[S.bgKey] || BG_MODES.gen07;
+  const cfg = BG_MODES[S.bgKey] || BG_MODES.blank;
   const bg = IMGS['BG_' + S.bgKey];
   if (!bg || !bg.complete || !bg.naturalWidth) return;
   const W = 1152, H = 864;
