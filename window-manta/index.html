@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="build-id" content="BUILD_TARAMANTA2_V5">
-<meta property="og:title" content="たらまんた2号店｜正面2窓 アート配置検討">
-<meta property="og:image" content="../blank_interiors/BLANK_01_window_wall.jpg">
-<title>たらまんた2号店｜正面2窓 アート配置検討</title>
+<meta property="og:title" content="たらまんた2号店｜正面2窓 アート・海中クロス検討">
+<meta property="og:image" content="../curated_renders/WIN_BG_01_underwater_ceil.jpg">
+<title>たらまんた2号店｜正面2窓 アート・海中クロス検討</title>
 <style>
 
   :root {
@@ -54,10 +54,8 @@
     background: var(--card); border: 1px solid #335585; border-radius: 14px;
     padding: 12px; margin-bottom: 14px;
   }
-  .seg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
-  .seg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-  .seg-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
-  @media (min-width: 640px) { .seg-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  .seg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .seg-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
   .seg-btn {
     background: #172338; color: #e2e8f0; border: 1px solid #2e4266; border-radius: 10px;
     padding: 9px 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 44px;
@@ -138,18 +136,18 @@
 <body>
 <!-- BUILD_TARAMANTA2_V5 -->
 <nav class="top-nav">
-  <a href="../window-manta/" class="active">正面2窓（マンタ配置）</a>
+  <a href="../window-manta/" class="active">正面2窓（マンタ・海中壁）</a>
   <a href="../ceiling/">天井・店内全体パターン比較</a>
 </nav>
 
 <div class="wrap">
   <div class="hero">
-    <h1>たらまんた2号店｜正面2窓 アート配置検討</h1>
-    <p>窓の間のサイズ感や、壁全面を青クロスにした時の見え方を指で動かして試せます。</p>
+    <h1>たらまんた2号店｜正面2窓 アート・海中クロス検討</h1>
+    <p>窓の間の実寸（幅 200 × 高 235 cm）と窓側3卓（12席）に合わせて、同色青クロスの溶け込みや海中スタイルを試せます。</p>
     <div class="chips">
       <div class="chip">← 左：厨房・トイレ側</div>
       <div class="chip">部屋奥側 →</div>
-      <div class="chip">窓の間：200 × 235 cm（4.7㎡）</div>
+      <div class="chip">窓の間：200 × 235 cm ／ 窓側3卓（12席）</div>
     </div>
   </div>
 
@@ -159,47 +157,38 @@
         <canvas id="simCanvas" width="1152" height="864"></canvas>
         <div class="canvas-hint">
           <span>1本指ドラッグ：移動 ／ 2本指ピンチ：サイズ変更</span>
-          <span id="sizeTag" style="color:#fde68a;font-weight:700;">幅 135 cm</span>
+          <span id="sizeTag" style="color:#fde68a;font-weight:700;">幅 150 cm</span>
         </div>
       </div>
 
       <div class="ctrl-card">
         <div class="field">
-          <label>① 店内背景を切替</label>
-          <div class="seg-grid-4">
-            <button type="button" class="seg-btn active" id="bg-blank" onclick="setBg('blank')">ブランク壁</button>
-            <button type="button" class="seg-btn" id="bg-gen07" onclick="setBg('gen07')">タラマブルー腰壁</button>
-            <button type="button" class="seg-btn" id="bg-iza_a" onclick="setBg('iza_a')">白木ナチュラル</button>
-            <button type="button" class="seg-btn" id="bg-iza_b" onclick="setBg('iza_b')">木目モダン</button>
+          <label>① スタイル（海中・同色青クロス・ひし形）</label>
+          <div class="seg-grid-2">
+            <button type="button" class="seg-btn active" id="wm-underwater" onclick="setWinMode('underwater')">海中スタイル<br>（天井＋同色青壁）</button>
+            <button type="button" class="seg-btn" id="wm-full_blue" onclick="setWinMode('full_blue')">同色青クロス<br>溶け込み</button>
+            <button type="button" class="seg-btn" id="wm-frame" onclick="setWinMode('frame')">ひし形<br>（白額）</button>
+            <button type="button" class="seg-btn" id="wm-borderless" onclick="setWinMode('borderless')">ひし形<br>（フチなし）</button>
           </div>
         </div>
 
         <div class="field">
-          <label>② マンタ・壁紙スタイル</label>
-          <div class="seg-grid-2">
-            <button type="button" class="seg-btn active" id="wm-frame" onclick="setWinMode('frame')">ひし形白額</button>
-            <button type="button" class="seg-btn" id="wm-full_blue" onclick="setWinMode('full_blue')">壁全面 青クロス＋マンタ</button>
-            <button type="button" class="seg-btn" id="wm-borderless" onclick="setWinMode('borderless')">ひし形フチなし</button>
-            <button type="button" class="seg-btn" id="wm-between_blue" onclick="setWinMode('between_blue')">窓の間のみ青＋マンタ</button>
+          <label>② 店内背景（実寸3卓ベース）</label>
+          <div class="seg-grid-3">
+            <button type="button" class="seg-btn active" id="bg-win01" onclick="setBg('win01')">タラマブルー<br>腰壁（3卓）</button>
+            <button type="button" class="seg-btn" id="bg-win02" onclick="setBg('win02')">白木ナチュラル<br>（3卓）</button>
+            <button type="button" class="seg-btn" id="bg-blank" onclick="setBg('blank')">ブランク壁</button>
           </div>
         </div>
 
         <div class="field">
           <label>③ 作品を選ぶ</label>
-          <div class="art-strip"><button type="button" class="art-chip" data-art="manta_auto" onclick="pickArt('manta_auto')"><img src="../materials_clean/MAT_02e_manta_circle_soft.png" alt="マンタ（自動）"><span>マンタ（自動）</span></button><button type="button" class="art-chip" data-art="MAT_02a" onclick="pickArt('MAT_02a')"><img src="../materials_clean/MAT_02a_manta_diamond_framed.png" alt="ひし形白額"><span>ひし形白額</span></button><button type="button" class="art-chip" data-art="MAT_02b" onclick="pickArt('MAT_02b')"><img src="../materials_clean/MAT_02b_manta_diamond_borderless.png" alt="ひし形フチ無"><span>ひし形フチ無</span></button><button type="button" class="art-chip" data-art="MAT_02e" onclick="pickArt('MAT_02e')"><img src="../materials_clean/MAT_02e_manta_circle_soft.png" alt="丸抜きマンタ"><span>丸抜きマンタ</span></button><button type="button" class="art-chip" data-art="MAT_01" onclick="pickArt('MAT_01')"><img src="../materials_clean/MAT_01_sunlight_path_pure.png" alt="陽光の途"><span>陽光の途</span></button><button type="button" class="art-chip" data-art="MAT_04" onclick="pickArt('MAT_04')"><img src="../materials_clean/MAT_04_whale_shark_day_mural_clean.jpg" alt="ジンベエ淡青"><span>ジンベエ淡青</span></button><button type="button" class="art-chip" data-art="MAT_06" onclick="pickArt('MAT_06')"><img src="../materials_clean/MAT_06_blue_world_pure.png" alt="青い世界"><span>青い世界</span></button><button type="button" class="art-chip" data-art="MAT_05" onclick="pickArt('MAT_05')"><img src="../materials_clean/MAT_05_full_moon_pure.png" alt="満月の海"><span>満月の海</span></button><button type="button" class="art-chip" data-art="MAT_03" onclick="pickArt('MAT_03')"><img src="../materials_clean/MAT_03_jade_garden_pure.png" alt="翡翠の園"><span>翡翠の園</span></button><button type="button" class="art-chip" data-art="p3307" onclick="pickArt('p3307')"><img src="../yogi_extra_refs/p3307_deepsea_whale_0.jpg" alt="深海の舞"><span>深海の舞</span></button></div>
+          <div class="art-strip"><button type="button" class="art-chip" data-art="manta_auto" onclick="pickArt('manta_auto')"><img src="../materials_clean/MAT_02f_manta_seamless_blue.png" alt="自動（背景合致）"><span>自動（背景合致）</span></button><button type="button" class="art-chip" data-art="MAT_02f" onclick="pickArt('MAT_02f')"><img src="../materials_clean/MAT_02f_manta_seamless_blue.png" alt="同色溶け込み"><span>同色溶け込み</span></button><button type="button" class="art-chip" data-art="MAT_02a" onclick="pickArt('MAT_02a')"><img src="../materials_clean/MAT_02a_manta_diamond_framed.png" alt="ひし形白額"><span>ひし形白額</span></button><button type="button" class="art-chip" data-art="MAT_02b" onclick="pickArt('MAT_02b')"><img src="../materials_clean/MAT_02b_manta_diamond_borderless.png" alt="ひし形フチ無"><span>ひし形フチ無</span></button><button type="button" class="art-chip" data-art="MAT_01" onclick="pickArt('MAT_01')"><img src="../materials_clean/MAT_01_sunlight_path_pure.png" alt="陽光の途"><span>陽光の途</span></button><button type="button" class="art-chip" data-art="MAT_04" onclick="pickArt('MAT_04')"><img src="../materials_clean/MAT_04_whale_shark_day_mural_clean.jpg" alt="ジンベエ淡青"><span>ジンベエ淡青</span></button><button type="button" class="art-chip" data-art="MAT_06" onclick="pickArt('MAT_06')"><img src="../materials_clean/MAT_06_blue_world_pure.png" alt="青い世界"><span>青い世界</span></button><button type="button" class="art-chip" data-art="MAT_05" onclick="pickArt('MAT_05')"><img src="../materials_clean/MAT_05_full_moon_pure.png" alt="満月の海"><span>満月の海</span></button><button type="button" class="art-chip" data-art="MAT_03" onclick="pickArt('MAT_03')"><img src="../materials_clean/MAT_03_jade_garden_pure.png" alt="翡翠の園"><span>翡翠の園</span></button><button type="button" class="art-chip" data-art="p3307" onclick="pickArt('p3307')"><img src="../yogi_extra_refs/p3307_deepsea_whale_0.jpg" alt="深海の舞"><span>深海の舞</span></button></div>
         </div>
 
         <div class="field">
-          <label><span>横幅サイズ</span><span id="wSizeLbl">135 cm</span></label>
-          <input type="range" id="wSizeRng" min="50" max="240" step="5" value="135" oninput="S.wSizeCm=+this.value; renderSim();">
-        </div>
-        <div class="field">
-          <label><span>角度</span><span id="wRotLbl">0°</span></label>
-          <input type="range" id="wRotRng" min="-45" max="45" step="5" value="0" oninput="S.wRot=+this.value; renderSim();">
-        </div>
-        <div class="field">
-          <label><span>濃さ（なじみ具合）</span><span id="wOpLbl">96%</span></label>
-          <input type="range" id="wOpRng" min="40" max="100" step="2" value="96" oninput="S.wOp=+this.value; renderSim();">
+          <label><span>横幅サイズ</span><span id="wSizeLbl">150 cm</span></label>
+          <input type="range" id="wSizeRng" min="60" max="240" step="5" value="150" oninput="S.wSizeCm=+this.value; renderSim();">
         </div>
 
         <div class="seg-grid-2">
@@ -234,14 +223,13 @@
 </div>
 
 <script>
-const BG_MODES = {"gen07": {"label": "タラマブルー腰壁", "src": "../curated_renders/GEN_07_window_wall_tarama_blue.jpg", "wallBottomY": 0.588, "winCenterY": 0.525, "wallPoly": [[0.125, 0.415], [0.795, 0.435], [0.795, 0.588], [0.125, 0.588]], "lWin": [0.372, 0.483, 0.114, 0.1], "rWin": [0.618, 0.488, 0.102, 0.098]}, "iza_a": {"label": "白木ナチュラル", "src": "../izakaya_scenes/IZA_A_01_window_wall.jpg", "wallBottomY": 0.576, "winCenterY": 0.5, "wallPoly": [[0.119, 0.412], [0.795, 0.432], [0.795, 0.576], [0.119, 0.576]], "lWin": [0.372, 0.478, 0.114, 0.095], "rWin": [0.62, 0.486, 0.1, 0.094]}, "iza_b": {"label": "木目モダン", "src": "../izakaya_scenes/IZA_B_01_window_wall.jpg", "wallBottomY": 0.586, "winCenterY": 0.505, "wallPoly": [[0.128, 0.415], [0.798, 0.434], [0.798, 0.586], [0.128, 0.586]], "lWin": [0.372, 0.48, 0.114, 0.098], "rWin": [0.618, 0.487, 0.102, 0.096]}, "blank": {"label": "ブランク壁", "src": "../blank_interiors/BLANK_01_window_wall.jpg", "wallBottomY": 0.6366, "winCenterY": 0.53, "wallPoly": [[0.122, 0.407], [0.801, 0.434], [0.803, 0.6366], [0.118, 0.6366]], "lWin": [0.374, 0.482, 0.112, 0.102], "rWin": [0.619, 0.49, 0.098, 0.098]}};
+const BG_MODES = {"win01": {"label": "タラマブルー腰壁（窓側3卓）", "src": "../curated_renders/WIN_BG_01_tarama_blue_3tables.jpg", "underwaterSrc": "../curated_renders/WIN_BG_01_underwater_ceil.jpg", "wallBottomY": 0.587, "winCenterY": 0.525, "wallPoly": [[0.0, 0.342], [0.13, 0.405], [0.802, 0.438], [1.0, 0.372], [1.0, 0.606], [0.802, 0.587], [0.246, 0.587], [0.246, 0.556], [0.0, 0.568]], "lWin": [0.372, 0.482, 0.114, 0.105], "rWin": [0.618, 0.489, 0.104, 0.099]}, "win02": {"label": "白木ナチュラル（窓側3卓）", "src": "../curated_renders/WIN_BG_02_white_wood_3tables.jpg", "underwaterSrc": "../curated_renders/WIN_BG_01_underwater_ceil.jpg", "wallBottomY": 0.586, "winCenterY": 0.522, "wallPoly": [[0.274, 0.412], [0.802, 0.438], [1.0, 0.372], [1.0, 0.608], [0.802, 0.586], [0.274, 0.586]], "lWin": [0.372, 0.482, 0.114, 0.104], "rWin": [0.618, 0.489, 0.104, 0.099]}, "blank": {"label": "ブランク壁", "src": "../blank_interiors/BLANK_01_window_wall.jpg", "underwaterSrc": "../curated_renders/WIN_BG_01_underwater_ceil.jpg", "wallBottomY": 0.6366, "winCenterY": 0.53, "wallPoly": [[0.122, 0.407], [0.801, 0.434], [0.803, 0.6366], [0.118, 0.6366]], "lWin": [0.374, 0.482, 0.112, 0.102], "rWin": [0.619, 0.49, 0.098, 0.098]}};
 const ART_PATHS = {
   MAT_01: '../materials_clean/MAT_01_sunlight_path_pure.png',
   MAT_02a: '../materials_clean/MAT_02a_manta_diamond_framed.png',
   MAT_02b: '../materials_clean/MAT_02b_manta_diamond_borderless.png',
-  MAT_02c: '../materials_clean/MAT_02c_manta_blue_wallpaper_panel.jpg',
-  MAT_02d: '../materials_clean/MAT_02d_ocean_wallpaper_bg.jpg',
-  MAT_02e: '../materials_clean/MAT_02e_manta_circle_soft.png',
+  MAT_02f: '../materials_clean/MAT_02f_manta_seamless_blue.png',
+  MAT_02g: '../materials_clean/MAT_02g_ocean_wall_seamless.jpg',
   MAT_03: '../materials_clean/MAT_03_jade_garden_pure.png',
   MAT_04: '../materials_clean/MAT_04_whale_shark_day_mural_clean.jpg',
   MAT_05: '../materials_clean/MAT_05_full_moon_pure.png',
@@ -253,25 +241,27 @@ const IMGS = {};
 Object.entries(BG_MODES).forEach(([k, v]) => {
   const im = new Image(); im.onload = renderSim; im.src = v.src; IMGS['BG_' + k] = im;
 });
+const imUW = new Image(); imUW.onload = renderSim; imUW.src = BG_MODES.win01.underwaterSrc; IMGS['BG_UNDERWATER'] = imUW;
 Object.entries(ART_PATHS).forEach(([k, src]) => {
   const im = new Image(); im.onload = renderSim; im.src = src; IMGS[k] = im;
 });
 
 const S = {
-  bgKey: 'blank',
-  wMode: 'frame',
+  bgKey: 'win01',
+  wMode: 'underwater',
   wArt: 'manta_auto',
-  wSizeCm: 135,
+  wSizeCm: 150,
   wX: 0.5525,
-  wY: 0.530,
-  wRot: 0,
-  wOp: 96,
+  wY: 0.522,
   showGuide: true
 };
 
 try {
   if (location.hash.startsWith('#s=')) {
-    Object.assign(S, JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))));
+    const parsed = JSON.parse(atob(decodeURIComponent(location.hash.slice(3))));
+    if (parsed.bgKey && !BG_MODES[parsed.bgKey]) parsed.bgKey = 'win01';
+    if (parsed.wMode === 'between_blue') parsed.wMode = 'full_blue';
+    Object.assign(S, parsed);
   }
 } catch (e) {}
 
@@ -287,13 +277,20 @@ function clipPoly(c, pts) {
 function setBg(k) {
   S.bgKey = k;
   S.wY = BG_MODES[k].winCenterY;
+  if (S.wMode === 'underwater' && k !== 'win01') {
+    S.wMode = 'full_blue';
+  }
   renderSim();
 }
 
 function setWinMode(m) {
   S.wMode = m;
   S.wArt = 'manta_auto';
-  S.wSizeCm = (m === 'full_blue' || m === 'between_blue') ? 150 : 135;
+  if (m === 'underwater') {
+    S.bgKey = 'win01';
+    S.wY = BG_MODES.win01.winCenterY;
+  }
+  S.wSizeCm = (m === 'underwater' || m === 'full_blue') ? 150 : 135;
   renderSim();
 }
 
@@ -305,7 +302,6 @@ function pickArt(k) {
 function resetCenter() {
   S.wX = 0.5525;
   S.wY = BG_MODES[S.bgKey].winCenterY;
-  S.wRot = 0;
   renderSim();
 }
 
@@ -313,7 +309,7 @@ function syncUI() {
   Object.keys(BG_MODES).forEach(k => {
     document.getElementById('bg-' + k)?.classList.toggle('active', S.bgKey === k);
   });
-  ['frame', 'full_blue', 'borderless', 'between_blue'].forEach(m => {
+  ['underwater', 'full_blue', 'frame', 'borderless'].forEach(m => {
     document.getElementById('wm-' + m)?.classList.toggle('active', S.wMode === m);
   });
   document.querySelectorAll('.art-chip').forEach(btn => {
@@ -322,17 +318,14 @@ function syncUI() {
   document.getElementById('wSizeRng').value = S.wSizeCm;
   document.getElementById('wSizeLbl').textContent = S.wSizeCm + ' cm';
   document.getElementById('sizeTag').textContent = '幅 ' + S.wSizeCm + ' cm';
-  document.getElementById('wRotRng').value = S.wRot;
-  document.getElementById('wRotLbl').textContent = S.wRot + '°';
-  document.getElementById('wOpRng').value = S.wOp;
-  document.getElementById('wOpLbl').textContent = S.wOp + '%';
   document.getElementById('guideBtn').classList.toggle('active', S.showGuide);
 }
 
 function renderSim() {
   syncUI();
-  const cfg = BG_MODES[S.bgKey] || BG_MODES.blank;
-  const bg = IMGS['BG_' + S.bgKey];
+  const cfg = BG_MODES[S.bgKey] || BG_MODES.win01;
+  const useUnderwaterBg = (S.wMode === 'underwater' && S.bgKey === 'win01');
+  const bg = useUnderwaterBg ? IMGS['BG_UNDERWATER'] : IMGS['BG_' + S.bgKey];
   if (!bg || !bg.complete || !bg.naturalWidth) return;
   const W = 1152, H = 864;
   ctx.clearRect(0, 0, W, H);
@@ -342,47 +335,51 @@ function renderSim() {
   const bx1 = 0.4852 * W, bx2 = 0.6198 * W;
   const by1 = 0.4220 * H, by2 = cfg.wallBottomY * H;
 
-  const bgTex = IMGS.MAT_02d;
-  if ((S.wMode === 'between_blue' || S.wMode === 'full_blue') && bgTex && bgTex.complete) {
-    ctx.save();
-    if (S.wMode === 'between_blue') {
-      ctx.beginPath(); ctx.rect(bx1, by1, bx2 - bx1, by2 - by1); ctx.clip();
-      ctx.globalAlpha = 0.94;
-      ctx.drawImage(bgTex, bx1 - 6, by1 - 4, (bx2 - bx1) + 12, (by2 - by1) + 8);
-    } else {
-      clipPoly(ctx, cfg.wallPoly.map(p => [p[0] * W, p[1] * H]));
-      ctx.globalAlpha = 0.94;
-      ctx.drawImage(bgTex, 0.115 * W, 0.405 * H, 0.690 * W, (cfg.wallBottomY - 0.402) * H);
-    }
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.globalAlpha = 0.24;
-    ctx.drawImage(bg, 0, 0, W, H);
-    ctx.restore();
-
-    if (S.wMode === 'full_blue') {
-      [cfg.lWin, cfg.rWin].forEach(r => {
-        ctx.save();
-        ctx.beginPath(); ctx.rect(r[0] * W, r[1] * H, r[2] * W, r[3] * H); ctx.clip();
-        ctx.drawImage(bg, 0, 0, W, H);
-        ctx.restore();
-      });
-    }
-  }
-
   let artKey = S.wArt;
   if (artKey === 'manta_auto') {
     if (S.wMode === 'frame') artKey = 'MAT_02a';
     else if (S.wMode === 'borderless') artKey = 'MAT_02b';
-    else artKey = 'MAT_02e';
+    else artKey = 'MAT_02f';
   }
   const artImg = IMGS[artKey];
-  if (artImg && artImg.complete && artImg.naturalWidth) {
+  const isBlueWall = (S.wMode === 'underwater' || S.wMode === 'full_blue');
+  const isSeamlessManta = (isBlueWall && artKey === 'MAT_02f');
+
+  const wallTex = IMGS.MAT_02g;
+  if (isBlueWall && wallTex && wallTex.complete) {
+    ctx.save();
+    clipPoly(ctx, cfg.wallPoly.map(p => [p[0] * W, p[1] * H]));
+    ctx.globalAlpha = 0.96;
+    ctx.drawImage(wallTex, 0.0, 0.340 * H, 1.00 * W, (cfg.wallBottomY + 0.03 - 0.340) * H);
+
+    // Composite seamless manta under the identical lighting multiply pass so edges melt completely
+    if (isSeamlessManta && artImg && artImg.complete && artImg.naturalWidth) {
+      const drawW = S.wSizeCm * pxPerCm;
+      const drawH = drawW * (artImg.naturalHeight / artImg.naturalWidth);
+      ctx.drawImage(artImg, S.wX * W - drawW / 2, S.wY * H - drawH / 2, drawW, drawH);
+    }
+
+    // Gentle real plaster ambient shading over both ocean wall & seamless manta identically
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.16;
+    ctx.drawImage(bg, 0, 0, W, H);
+    ctx.restore();
+
+    // Cleanly restore both window cutouts
+    [cfg.lWin, cfg.rWin].forEach(r => {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(r[0] * W, r[1] * H, r[2] * W, r[3] * H); ctx.clip();
+      ctx.drawImage(bg, 0, 0, W, H);
+      ctx.restore();
+    });
+  }
+
+  // Non-seamless artwork overlays (framed/borderless/other Yogi paintings)
+  if (!isSeamlessManta && artImg && artImg.complete && artImg.naturalWidth) {
     const drawW = S.wSizeCm * pxPerCm;
     const drawH = drawW * (artImg.naturalHeight / artImg.naturalWidth);
     ctx.save();
     ctx.translate(S.wX * W, S.wY * H);
-    ctx.rotate(S.wRot * Math.PI / 180);
-    ctx.globalAlpha = S.wOp / 100;
     if (S.wMode === 'frame' || artKey === 'MAT_02a') {
       ctx.shadowColor = 'rgba(0,0,0,0.42)';
       ctx.shadowBlur = 12; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 5;
@@ -417,12 +414,12 @@ function renderSim() {
   const artHcm = (artImg && artImg.naturalWidth) ? Math.round(S.wSizeCm * (artImg.naturalHeight / artImg.naturalWidth)) : artWcm;
   const artArea = ((artWcm / 100) * (artHcm / 100)).toFixed(2);
   let wallPaperArea = 'なし（アート単体）';
-  if (S.wMode === 'between_blue') wallPaperArea = '4.70 ㎡（窓の間 2.00×2.35m）';
-  if (S.wMode === 'full_blue') wallPaperArea = '約 11.1 ㎡（窓開口除く）';
+  if (S.wMode === 'full_blue') wallPaperArea = '壁全面 青クロス（窓開口除く）';
+  if (S.wMode === 'underwater') wallPaperArea = '天井全面 ＋ 壁全面 青クロス';
   const remW = Math.max(0, Math.round((200 - artWcm) / 2));
   document.getElementById('budgetRows').innerHTML = `
     <div class="b-row"><span>配置アート</span><span class="b-val">幅 ${artWcm} × 高 ${artHcm} cm（${artArea} ㎡）</span></div>
-    <div class="b-row"><span>青クロス面</span><span class="b-val">${wallPaperArea}</span></div>
+    <div class="b-row"><span>施工範囲</span><span class="b-val">${wallPaperArea}</span></div>
     <div class="b-row"><span>窓からの左右余白</span><span class="b-val">各 約 ${remW} cm</span></div>
   `;
 }
@@ -447,7 +444,7 @@ canvas.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return;
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (ptrs.size === 2 && pinchStartDist > 10) {
-    S.wSizeCm = Math.round(Math.max(50, Math.min(240, pinchStartVal * (ptrDist() / pinchStartDist))));
+    S.wSizeCm = Math.round(Math.max(60, Math.min(240, pinchStartVal * (ptrDist() / pinchStartDist))));
     renderSim();
   } else if (ptrs.size === 1) {
     moveByPoint(e.clientX, e.clientY);
@@ -458,8 +455,8 @@ canvas.addEventListener('pointercancel', e => ptrs.delete(e.pointerId));
 
 function moveByPoint(cx, cy) {
   const rect = canvas.getBoundingClientRect();
-  S.wX = Math.max(0.08, Math.min(0.92, (cx - rect.left) / rect.width));
-  S.wY = Math.max(0.25, Math.min(0.75, (cy - rect.top) / rect.height));
+  S.wX = Math.max(0.18, Math.min(0.85, (cx - rect.left) / rect.width));
+  S.wY = Math.max(0.32, Math.min(0.66, (cy - rect.top) / rect.height));
   renderSim();
 }
 
