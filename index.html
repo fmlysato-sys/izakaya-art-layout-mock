@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>居酒屋内装 ブランク画像＆与儀勝之氏アート 動的レイアウト＆予算算出モック</title>
+<style>
+  :root {
+    --bg: #09101d;
+    --card: #121d33;
+    --card2: #172540;
+    --border: #2a3f66;
+    --text: #f3f7ff;
+    --muted: #9eb3d4;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Meiryo", "Yu Gothic UI", sans-serif;
+    line-height: 1.5; -webkit-text-size-adjust: 100%;
+  }
+  .top-nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(9, 16, 29, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
+  }
+  .top-nav a {
+    color: #dbeafe; text-decoration: none; font-size: 12px; font-weight: 600;
+    background: #1a2d4e; border: 1px solid #304d7d; padding: 5px 11px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .top-nav a:hover { background: #264373; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 14px 14px 70px; }
+  .hero {
+    background: linear-gradient(135deg, #132341 0%, #0d172b 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(18px, 3vw, 24px); color: #fff; }
+  .hero p { margin: 0; font-size: 13px; color: var(--muted); }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .stat {
+    background: rgba(15, 25, 45, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .stat .k { font-size: 11px; color: var(--muted); }
+  .stat .v { font-size: 17px; font-weight: 700; color: var(--blue); margin: 2px 0; }
+  .stat .d { font-size: 11.5px; color: #cbd5e1; }
+  h2.sec-t {
+    font-size: clamp(17px, 2.5vw, 20px); margin: 28px 0 12px; padding-left: 11px;
+    border-left: 5px solid var(--blue);
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 16px;
+  }
+  /* Simulator Section */
+  .sim-panel {
+    background: var(--card); border: 1.5px solid var(--blue); border-radius: 14px; padding: 14px;
+  }
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .tab-btn {
+    background: #172540; color: #cbd5e1; border: 1px solid #304b7a; border-radius: 10px;
+    padding: 10px 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border-color: #7dd3fc;
+  }
+  .preset-bar {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+  }
+  .btn {
+    background: #1d4ed8; color: #fff; border: none; border-radius: 8px;
+    padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn.sec { background: #263754; border: 1px solid #3c547d; }
+  .btn.green { background: #059669; }
+  .btn.amber { background: #b45309; }
+  .btn.btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn:hover { filter: brightness(1.12); }
+  .sim-layout {
+    display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 14px; align-items: start;
+  }
+  .canvas-wrap {
+    position: relative; background: #060b14; border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; touch-action: none;
+  }
+  canvas#simCanvas {
+    display: block; width: 100%; height: auto; touch-action: none; cursor: grab;
+  }
+  canvas#simCanvas:active { cursor: grabbing; }
+  .drag-hint {
+    padding: 6px 10px; font-size: 11.5px; color: var(--muted);
+    background: #0d1628; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .ctrl-col {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .ctrl-box {
+    background: #0d1628; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+  }
+  .ctrl-box h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--amber); }
+  .field { margin-bottom: 9px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: flex; justify-content: space-between; font-size: 12px; color: #d5e2f5; margin-bottom: 3px; }
+  .field select, .field input[type=range] { width: 100%; }
+  .field select {
+    background: #172744; color: #fff; border: 1px solid #3a5687; border-radius: 7px; padding: 7px 8px; font-size: 13px;
+  }
+  .seg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .seg-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .seg-btn {
+    background: #172642; color: #cbd5e1; border: 1px solid #334e7d; border-radius: 7px;
+    padding: 6px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .seg-btn.active { background: #0369a1; color: #fff; border-color: #38bdf8; }
+  .budget-box {
+    background: linear-gradient(135deg, #0d2336, #0f1c32);
+    border: 1px solid #0ea5e9; border-radius: 10px; padding: 11px 12px;
+  }
+  .budget-box h4 { margin: 0 0 6px; font-size: 13.5px; color: #7dd3fc; }
+  .b-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,0.2); }
+  .b-row:last-child { border-bottom: none; }
+  .b-val { font-weight: 700; color: #fde68a; text-align: right; }
+  .share-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
+  }
+  #toast {
+    display: none; background: #065f46; color: #ecfdf5; font-size: 12px; padding: 6px 12px; border-radius: 8px;
+  }
+  /* Before/After cards */
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card-head h3 { margin: 4px 0 2px; font-size: 16px; }
+  .sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .dim-pill { margin: 4px 0 0; font-size: 12px; color: #fde68a; background: rgba(120,53,15,0.35); display: inline-block; padding: 2px 8px; border-radius: 6px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .b-blue { background: #0c4a6e; color: #7dd3fc; }
+  .b-green { background: #064e3b; color: #6ee7b7; }
+  .ba-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .img-box {
+    background: #0a111f; border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+    display: flex; flex-direction: column;
+  }
+  .img-box.after { border-color: #10b981; }
+  .img-box img { width: 100%; max-height: 390px; object-fit: contain; border-radius: 6px; margin-top: 6px; }
+  .tag { display: inline-block; align-self: flex-start; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 700; }
+  .t-red { background: #7f1d1d; color: #fecaca; }
+  .t-green { background: #065f46; color: #a7f3d0; }
+  .t-amber { background: #78350f; color: #fde68a; }
+  .note-line { margin-top: 8px; font-size: 12.5px; color: #7dd3fc; }
+  /* Wipe slider */
+  .wipe-stage {
+    position: relative; width: 100%; max-width: 780px; margin: 0 auto; overflow: hidden; border-radius: 10px; border: 1px solid var(--green);
+  }
+  .wipe-stage img.wipe-after { display: block; width: 100%; height: auto; }
+  .wipe-before-box {
+    position: absolute; top: 0; left: 0; bottom: 0; overflow: hidden; border-right: 3px solid #38bdf8;
+  }
+  .wipe-before-box img { display: block; height: 100%; width: auto; max-width: none; }
+  .wipe-line {
+    position: absolute; top: 10px; transform: translateX(-50%); pointer-events: none;
+  }
+  .wipe-line span {
+    background: rgba(9, 16, 29, 0.86); color: #fff; font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--blue);
+  }
+  .wipe-rng {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0;
+  }
+  /* Materials */
+  .mat-grid { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 12px; }
+  .manta-5grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+  .v-item { background: #0a111f; border: 1px solid var(--border); border-radius: 9px; padding: 7px; display: flex; flex-direction: column; }
+  .v-item img { width: 100%; height: 195px; object-fit: contain; margin-top: 5px; border-radius: 5px; }
+  .checker {
+    background-image: linear-gradient(45deg, #1e293b 25%, transparent 25%),
+      linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1e293b 75%),
+      linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: #2b384e;
+  }
+  /* Catalog */
+  .sub-h { font-size: 15px; color: var(--amber); margin: 18px 0 10px; }
+  .excl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
+  .excl-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .excl-card img { width: 100%; height: 175px; object-fit: cover; background: #070d18; display: block; }
+  .excl-meta { padding: 8px 10px; }
+  .excl-fn { font-size: 12px; font-weight: 700; word-break: break-all; }
+  .excl-fn span { color: var(--muted); font-weight: 400; }
+  .excl-rs { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .wb-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; align-items: center; }
+  .wb-row img { width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px; background: #09101d; }
+  .zoomable { cursor: zoom-in; }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(4,8,16,0.93); z-index: 9999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; }
+  #lightbox .lb-close {
+    position: fixed; top: 12px; right: 16px; background: #1e293b; color: #fff;
+    padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  }
+  @media (max-width: 920px) {
+    .sim-layout, .ba-side, .mat-grid, .wb-row { grid-template-columns: 1fr; }
+    .tab-bar { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="#sec-sim">③ 動的レイアウト＆面積モック</a>
+  <a href="#sec-blank">② 施工中⇔ブランク比較(5)</a>
+  <a href="#sec-materials">① 絵マテリアル抽出(6)</a>
+  <a href="#sec-boards">LINE用まとめボード</a>
+  <a href="#sec-catalog">④ 全26枚一覧(不採用14)</a>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>沖縄居酒屋リノベ：与儀勝之氏アート 動的レイアウト＆予算面積モック</h1>
+    <p>現場写真・LINE画像（26枚＋動画3本未処理保持）を仕分けし、配線・下地・工具を消した完成後フラットブランク画像上で、天井カット位置や窓の間マンタをリアルタイムに動かして検討できます。</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="k">天井・床 実測（550＋261）</div>
+        <div class="v">8.11m × 6.22m (50.44㎡)</div>
+        <div class="d">客席側 5.50m (34.21㎡) ／ 厨房側 2.61m (16.23㎡)</div>
+      </div>
+      <div class="stat">
+        <div class="k">正面2窓の間（マンタ予定）</div>
+        <div class="v">幅 200 × 高 235 cm (4.70㎡)</div>
+        <div class="d">引き違い窓 161×111cm × 2箇所（2窓壁全体 約14.6㎡）</div>
+      </div>
+      <div class="stat">
+        <div class="k">取り込みメディア整理</div>
+        <div class="v">写真 26枚（採用5 / 素材7 / 除外14）</div>
+        <div class="d">動画 計3本（S23:2本 + LINE:1本）は未処理保持</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION A: INTERACTIVE SIMULATOR -->
+  <h2 id="sec-sim" class="sec-t">③ 動的レイアウト＆施工面積（予算算出用）シミュレーター</h2>
+  <div class="sim-panel">
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabBtn-window" onclick="switchTab('window')">1. 窓の間 マンタ検討<br><small>額縁 / フチなし / 青壁紙＋サイズ変更</small></button>
+      <button class="tab-btn" id="tabBtn-ceiling" onclick="switchTab('ceiling')">2. 天井縦長アート＋厨房カット<br><small>811cm全面 ⇔ 客席側550cm切替</small></button>
+      <button class="tab-btn" id="tabBtn-dual" onclick="switchTab('dual')">3. 天井＋窓の間 2箇所同時<br><small>完成空間全体バランス＆合計㎡</small></button>
+    </div>
+
+    <div class="preset-bar">
+      <button class="btn" onclick="runPreset('boss_manta_wall')">★ 上司案：窓の間 青壁紙＋マンタ</button>
+      <button class="btn sec" onclick="runPreset('boss_manta_frame')">案：窓の間 白菱形額縁マンタ</button>
+      <button class="btn sec" onclick="runPreset('boss_fullwall_manta')">案：2窓壁一面 青壁紙（窓くり抜き）</button>
+      <button class="btn amber" onclick="runPreset('boss_ceil_550')">★ 上司案：天井 客席側550cmに陽光の途</button>
+      <button class="btn sec" onclick="runPreset('boss_ceil_811')">案：天井いっぱい811cmに陽光の途</button>
+      <button class="btn green" onclick="runPreset('boss_dual_combo')">★ 2箇所同時（天井550cm＋左壁マンタ）</button>
+    </div>
+
+    <div class="sim-layout">
+      <div class="canvas-wrap">
+        <canvas id="simCanvas" width="1152" height="864"></canvas>
+        <div class="drag-hint">
+          <span>👆 キャンバス上で指／マウスドラッグすると位置を直接動かせます</span>
+          <span id="dragTargetLabel">操作対象: マンタ</span>
+        </div>
+      </div>
+
+      <div class="ctrl-col">
+        <!-- TAB 1 CONTROLS: WINDOW -->
+        <div id="ctrl-window" class="ctrl-box">
+          <h4>窓の間（200×235cm）マンタ／壁面設定</h4>
+          <div class="field">
+            <label>施工スタイル（上司案の青壁紙化切替）</label>
+            <div class="seg-row">
+              <button class="seg-btn" id="wm-frame" onclick="setWinMode('frame')">① 白菱形額縁</button>
+              <button class="seg-btn" id="wm-borderless" onclick="setWinMode('borderless')">② フチなし菱形</button>
+              <button class="seg-btn active" id="wm-between_blue" onclick="setWinMode('between_blue')">③ 窓の間だけ青壁紙</button>
+              <button class="seg-btn" id="wm-full_blue" onclick="setWinMode('full_blue')">④ 2窓壁一面 青壁紙</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>配置アート選択</label>
+            <select id="wArtSel" onchange="S.wArt=this.value; renderSim();">
+              <option value="manta_auto">与儀氏 菱形マンタ（モード自動連動）</option>
+              <option value="MAT_02e">マンタ群（青背景馴染み用 透過）</option>
+              <option value="MAT_02a">マンタ（白菱形額縁）</option>
+              <option value="MAT_02b">マンタ（フチなし菱形）</option>
+              <option value="MAT_01">海の星 ～陽光の途～（縦長）</option>
+              <option value="MAT_03">海の星 ～翡翠の園～（横長イルカ）</option>
+              <option value="MAT_04">読谷ジンベエ（水色壁画）</option>
+              <option value="MAT_05">満月の宮殿（夜海ジンベエ）</option>
+              <option value="MAT_06">青い世界（横長ジンベエ）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>アート実寸サイズ（横幅/対角）</span><strong id="wSizeLbl">145 cm</strong></label>
+            <input type="range" id="wSizeRng" min="50" max="240" value="145" oninput="S.wSizeCm=+this.value; renderSim();">
+          </div>
+          <div class="field">
+            <label><span>回転角度</span><strong id="wRotLbl">0°</strong></label>
+            <input type="range" id="wRotRng" min="-180" max="180" value="0" oninput="S.wRot=+this.value; renderSim();">
+          </div>
+          <div class="field">
+            <label><span>壁馴染み度（不透明度）</span><strong id="wOpLbl">96%</strong></label>
+            <input type="range" id="wOpRng" min="35" max="100" value="96" oninput="S.wOp=+this.value; renderSim();">
+          </div>
+          <div class="seg-row">
+            <button class="seg-btn active" id="wGuideBtn" onclick="S.showGuide=!S.showGuide; renderSim();">寸法ガイド ON/OFF</button>
+            <button class="seg-btn" onclick="S.wX=0.5525; S.wY=0.5303; S.wRot=0; renderSim();">窓の間中央へリセット</button>
+          </div>
+        </div>
+
+        <!-- TAB 2 CONTROLS: CEILING -->
+        <div id="ctrl-ceiling" class="ctrl-box" style="display:none;">
+          <h4>天井アート・厨房手前カット設定</h4>
+          <div class="field">
+            <label>ベース天井写真</label>
+            <div class="seg-row">
+              <button class="seg-btn active" id="cb-04" onclick="S.cBg='BLANK_04'; renderSim();">縦見上げ (BLANK_04)</button>
+              <button class="seg-btn" id="cb-03" onclick="S.cBg='BLANK_03'; renderSim();">広角段差 (BLANK_03)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>手前（厨房・カウンター側 261cm）カット切替</label>
+            <div class="seg-row">
+              <button class="seg-btn active" id="cc-550" onclick="S.cCutMode='550'; S.cCutCm=550; renderSim();">客席側 550cmで切る</button>
+              <button class="seg-btn" id="cc-811" onclick="S.cCutMode='811'; S.cCutCm=811; renderSim();">天井いっぱい 811cm</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>カット長さ微調整（奥壁からの長さ）</span><strong id="cCutLbl">550 cm</strong></label>
+            <input type="range" id="cCutRng" min="350" max="811" value="550" oninput="S.cCutCm=+this.value; S.cCutMode=(S.cCutCm>=800?'811':'550'); renderSim();">
+          </div>
+          <div class="field">
+            <label>天井アート選択</label>
+            <select id="cArtSel" onchange="S.cArt=this.value; renderSim();">
+              <option value="MAT_01">① 海の星 ～陽光の途～（縦長・推奨）</option>
+              <option value="MAT_04">④ 読谷ジンベエ（爽やか水色）</option>
+              <option value="MAT_06">⑥ 青い世界（横長ジンベエ）</option>
+              <option value="MAT_05">⑤ 満月の宮殿（夜海ジンベエ）</option>
+              <option value="MAT_03">③ 海の星 ～翡翠の園～（ツインイルカ）</option>
+              <option value="MAT_02c">② マンタ青海パネル（3:4）</option>
+              <option value="p3307">参考：深海の舞（円環ツインザトウ）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>天井アート幅サイズ</span><strong id="cScaleLbl">92%</strong></label>
+            <input type="range" id="cScaleRng" min="40" max="115" value="92" oninput="S.cScale=+this.value; renderSim();">
+          </div>
+          <div class="field">
+            <label><span>絵の向き（ジンベエの頭方向など）</span><strong id="cRotLbl">0°</strong></label>
+            <div class="seg-row-4">
+              <button class="seg-btn" onclick="S.cRot=0; renderSim();">0°</button>
+              <button class="seg-btn" onclick="S.cRot=90; renderSim();">90°</button>
+              <button class="seg-btn" onclick="S.cRot=180; renderSim();">180°反転</button>
+              <button class="seg-btn" onclick="S.cRot=270; renderSim();">270°</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <button class="seg-btn active" id="cBlendBtn" onclick="S.cBlend=!S.cBlend; renderSim();">天井照明陰影ブレンド</button>
+            <button class="seg-btn active" id="cGuideBtn" onclick="S.showGuide=!S.showGuide; renderSim();">550cm境界線表示</button>
+          </div>
+        </div>
+
+        <!-- TAB 3 CONTROLS: DUAL -->
+        <div id="ctrl-dual" class="ctrl-box" style="display:none;">
+          <h4>天井＋左壁「窓の間」2箇所同時レイアウト</h4>
+          <div class="field">
+            <label>キャンバス上のドラッグ対象</label>
+            <div class="seg-row">
+              <button class="seg-btn active" id="dt-ceil" onclick="S.dualTarget='ceil'; renderSim();">天井アートを動かす</button>
+              <button class="seg-btn" id="dt-win" onclick="S.dualTarget='win'; renderSim();">左壁マンタを動かす</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>天井カット</label>
+            <div class="seg-row">
+              <button class="seg-btn active" id="dc-550" onclick="S.cCutMode='550'; S.cCutCm=550; renderSim();">客席側 550cm</button>
+              <button class="seg-btn" id="dc-811" onclick="S.cCutMode='811'; S.cCutCm=811; renderSim();">天井全面 811cm</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>天井アートサイズ</span><strong id="dCeilLbl">92%</strong></label>
+            <input type="range" id="dCeilRng" min="40" max="115" value="92" oninput="S.cScale=+this.value; renderSim();">
+          </div>
+          <div class="field">
+            <label>左壁・窓の間マンタ スタイル</label>
+            <div class="seg-row">
+              <button class="seg-btn" id="dw-frame" onclick="S.wMode='frame'; renderSim();">白菱形額縁</button>
+              <button class="seg-btn active" id="dw-between_blue" onclick="S.wMode='between_blue'; renderSim();">窓の間 青壁紙＋マンタ</button>
+            </div>
+          </div>
+          <div class="field">
+            <label><span>左壁マンタ実寸</span><strong id="dWinLbl">145 cm</strong></label>
+            <input type="range" id="dWinRng" min="50" max="220" value="145" oninput="S.wSizeCm=+this.value; renderSim();">
+          </div>
+        </div>
+
+        <!-- REALTIME BUDGET / DIMENSION PANEL -->
+        <div class="budget-box">
+          <h4>📐 実寸・施工面積（予算算出用リアルタイム数値）</h4>
+          <div id="budgetRows"></div>
+        </div>
+
+        <div class="share-bar">
+          <button class="btn green" onclick="copyShareUrl()">🔗 この配置状態のURLをコピー（LINE共有用）</button>
+          <button class="btn" onclick="exportPng()">📸 PNG画像として保存</button>
+          <span id="toast">共有URLをコピーしました！そのままLINEに貼れます</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B: BEFORE / AFTER -->
+  <h2 id="sec-blank" class="sec-t">② 元画像（施工中） ⇔ 完成フラットブランク内装（全5アングル）</h2>
+  
+    <div class="card pair-card" data-code="01">
+      <div class="card-head">
+        <div>
+          <span class="badge b-blue">PICK #01</span>
+          <h3>アングル① 正面2窓＆「窓の間（200×235cm）」水平ワイド</h3>
+          <p class="sub">マンタ額縁／フチなし／青壁紙化の最優先検討ベース</p>
+          <p class="dim-pill">📐 見積・実測目安: 2窓壁面 幅約6.22m × 腰壁上高2.35m（約14.6㎡）／窓 161×111cm×2（計3.57㎡）／窓の間 200×235cm（4.70㎡）</p>
+        </div>
+        <button class="btn btn-sm sec wipe-toggle" onclick="toggleWipe('01')">重ね比較スライダー切替</button>
+      </div>
+      <div class="ba-side" id="side-01">
+        <div class="img-box">
+          <div class="tag t-red">BEFORE（施工中）</div>
+          <img src="thumbs/line_1797411095340.jpg" class="zoomable" alt="before 01">
+        </div>
+        <div class="img-box after">
+          <div class="tag t-green">AFTER（完成フラットブランク）</div>
+          <img src="blank_interiors/BLANK_01_window_wall.jpg" class="zoomable" alt="after 01">
+        </div>
+      </div>
+      <div class="wipe-wrap" id="wipe-01" style="display:none;">
+        <div class="wipe-stage" data-wipe="01">
+          <img src="blank_interiors/BLANK_01_window_wall.jpg" class="wipe-after" alt="blank">
+          <div class="wipe-before-box" style="width:50%;">
+            <img src="thumbs/line_1797411095340.jpg" alt="orig">
+          </div>
+          <div class="wipe-line" style="left:50%;"><span>◀ 施工中 ｜ 完成ブランク ▶</span></div>
+          <input type="range" min="0" max="100" value="50" class="wipe-rng" oninput="setWipe('01', this.value)">
+        </div>
+      </div>
+      <div class="note-line">除去・仕上げ内容: 断熱材・木材・投光器・脚立・段ボール・右窓の立て掛け板・天井配線を完全除去し、完成後のフラットな白壁・モルタル床へ仕上げ</div>
+    </div>
+    
+    <div class="card pair-card" data-code="02">
+      <div class="card-head">
+        <div>
+          <span class="badge b-blue">PICK #02</span>
+          <h3>アングル② 手前厨房側から奥壁・天井を見通す縦全景（無人）</h3>
+          <p class="sub">天井＋窓の間マンタ「2箇所同時レイアウト」＆空間全体ボリューム確認用</p>
+          <p class="dim-pill">📐 見積・実測目安: 天井全長 811×622cm（50.44㎡：客席550cm[34.21㎡]＋厨房261cm[16.23㎡]）／奥壁 約14.62㎡</p>
+        </div>
+        <button class="btn btn-sm sec wipe-toggle" onclick="toggleWipe('02')">重ね比較スライダー切替</button>
+      </div>
+      <div class="ba-side" id="side-02">
+        <div class="img-box">
+          <div class="tag t-red">BEFORE（施工中）</div>
+          <img src="thumbs/line_1797411098945.jpg" class="zoomable" alt="before 02">
+        </div>
+        <div class="img-box after">
+          <div class="tag t-green">AFTER（完成フラットブランク）</div>
+          <img src="blank_interiors/BLANK_02_room_vertical.jpg" class="zoomable" alt="after 02">
+        </div>
+      </div>
+      <div class="wipe-wrap" id="wipe-02" style="display:none;">
+        <div class="wipe-stage" data-wipe="02">
+          <img src="blank_interiors/BLANK_02_room_vertical.jpg" class="wipe-after" alt="blank">
+          <div class="wipe-before-box" style="width:50%;">
+            <img src="thumbs/line_1797411098945.jpg" alt="orig">
+          </div>
+          <div class="wipe-line" style="left:50%;"><span>◀ 施工中 ｜ 完成ブランク ▶</span></div>
+          <input type="range" min="0" max="100" value="50" class="wipe-rng" oninput="setWipe('02', this.value)">
+        </div>
+      </div>
+      <div class="note-line">除去・仕上げ内容: 床一面の資材・工具・脚立・左窓立て掛け板・天井配線・下地ボード目地をすべて除去</div>
+    </div>
+    
+    <div class="card pair-card" data-code="03">
+      <div class="card-head">
+        <div>
+          <span class="badge b-blue">PICK #03</span>
+          <h3>アングル③ 天井真下 広角見上げ（右上＝厨房側下がり壁段差）</h3>
+          <p class="sub">「天井いっぱい811cm案」vs「手前厨房を除いた550cmカット案」の段差位置確認用</p>
+          <p class="dim-pill">📐 見積・実測目安: 客席側天井 550×622cm（34.21㎡） ／ 手前厨房側 261×622cm（16.23㎡）</p>
+        </div>
+        <button class="btn btn-sm sec wipe-toggle" onclick="toggleWipe('03')">重ね比較スライダー切替</button>
+      </div>
+      <div class="ba-side" id="side-03">
+        <div class="img-box">
+          <div class="tag t-red">BEFORE（施工中）</div>
+          <img src="thumbs/gal_20261216_173026.jpg" class="zoomable" alt="before 03">
+        </div>
+        <div class="img-box after">
+          <div class="tag t-green">AFTER（完成フラットブランク）</div>
+          <img src="blank_interiors/BLANK_03_ceiling_wide.jpg" class="zoomable" alt="after 03">
+        </div>
+      </div>
+      <div class="wipe-wrap" id="wipe-03" style="display:none;">
+        <div class="wipe-stage" data-wipe="03">
+          <img src="blank_interiors/BLANK_03_ceiling_wide.jpg" class="wipe-after" alt="blank">
+          <div class="wipe-before-box" style="width:50%;">
+            <img src="thumbs/gal_20261216_173026.jpg" alt="orig">
+          </div>
+          <div class="wipe-line" style="left:50%;"><span>◀ 施工中 ｜ 完成ブランク ▶</span></div>
+          <input type="range" min="0" max="100" value="50" class="wipe-rng" oninput="setWipe('03', this.value)">
+        </div>
+      </div>
+      <div class="note-line">除去・仕上げ内容: 足場脚立・投光器・左窓立て掛け板・天井配線穴・チョーク線・ボード目地を完全除去</div>
+    </div>
+    
+    <div class="card pair-card" data-code="04">
+      <div class="card-head">
+        <div>
+          <span class="badge b-blue">PICK #04</span>
+          <h3>アングル④ 天井長手方向 縦見上げ（フルキャンバス）</h3>
+          <p class="sub">縦長絵（『陽光の途』等）の天井投影・向き反転・カット位置検討用</p>
+          <p class="dim-pill">📐 見積・実測目安: 天井全長 811×622cm（50.44㎡）／客席側カット 550×622cm（34.21㎡）</p>
+        </div>
+        <button class="btn btn-sm sec wipe-toggle" onclick="toggleWipe('04')">重ね比較スライダー切替</button>
+      </div>
+      <div class="ba-side" id="side-04">
+        <div class="img-box">
+          <div class="tag t-red">BEFORE（施工中）</div>
+          <img src="thumbs/gal_20261216_173059.jpg" class="zoomable" alt="before 04">
+        </div>
+        <div class="img-box after">
+          <div class="tag t-green">AFTER（完成フラットブランク）</div>
+          <img src="blank_interiors/BLANK_04_ceiling_vertical.jpg" class="zoomable" alt="after 04">
+        </div>
+      </div>
+      <div class="wipe-wrap" id="wipe-04" style="display:none;">
+        <div class="wipe-stage" data-wipe="04">
+          <img src="blank_interiors/BLANK_04_ceiling_vertical.jpg" class="wipe-after" alt="blank">
+          <div class="wipe-before-box" style="width:50%;">
+            <img src="thumbs/gal_20261216_173059.jpg" alt="orig">
+          </div>
+          <div class="wipe-line" style="left:50%;"><span>◀ 施工中 ｜ 完成ブランク ▶</span></div>
+          <input type="range" min="0" max="100" value="50" class="wipe-rng" oninput="setWipe('04', this.value)">
+        </div>
+      </div>
+      <div class="note-line">除去・仕上げ内容: 足場・養生・投光器・奥窓立て掛け板・丸まり配線・チョーク線・ボード目地を除去し均一クロス化</div>
+    </div>
+    
+    <div class="card pair-card" data-code="05">
+      <div class="card-head">
+        <div>
+          <span class="badge b-blue">PICK #05</span>
+          <h3>アングル⑤ 厨房カウンター開口 袖壁越し見上げ</h3>
+          <p class="sub">厨房カウンター内からの見上げ目線・手前見切りライン確認用</p>
+          <p class="dim-pill">📐 見積・実測目安: 厨房・カウンター側 天井奥行 261cm × 幅 622cm（16.23㎡）</p>
+        </div>
+        <button class="btn btn-sm sec wipe-toggle" onclick="toggleWipe('05')">重ね比較スライダー切替</button>
+      </div>
+      <div class="ba-side" id="side-05">
+        <div class="img-box">
+          <div class="tag t-red">BEFORE（施工中）</div>
+          <img src="thumbs/gal_20261216_172934.jpg" class="zoomable" alt="before 05">
+        </div>
+        <div class="img-box after">
+          <div class="tag t-green">AFTER（完成フラットブランク）</div>
+          <img src="blank_interiors/BLANK_05_counter_alcove_ceiling.jpg" class="zoomable" alt="after 05">
+        </div>
+      </div>
+      <div class="wipe-wrap" id="wipe-05" style="display:none;">
+        <div class="wipe-stage" data-wipe="05">
+          <img src="blank_interiors/BLANK_05_counter_alcove_ceiling.jpg" class="wipe-after" alt="blank">
+          <div class="wipe-before-box" style="width:50%;">
+            <img src="thumbs/gal_20261216_172934.jpg" alt="orig">
+          </div>
+          <div class="wipe-line" style="left:50%;"><span>◀ 施工中 ｜ 完成ブランク ▶</span></div>
+          <input type="range" min="0" max="100" value="50" class="wipe-rng" oninput="setWipe('05', this.value)">
+        </div>
+      </div>
+      <div class="note-line">除去・仕上げ内容: 手前黒ケーブル・右突っ張りポール・脚立・投光器・資材・ボード目地を完全除去</div>
+    </div>
+    
+
+  <h2 id="sec-boards" class="sec-t">上司LINE送付用 一覧比較シート（ボード画像）</h2>
+  <div class="card">
+    <div class="ba-side">
+      <div class="img-box after">
+        <div class="tag t-green">00_全5アングル 一覧比較シート</div>
+        <img src="board_00_summary.jpg" class="zoomable" alt="00 summary">
+      </div>
+      <div class="img-box after">
+        <div class="tag t-green">06_抽出・補完アート6種 一覧シート</div>
+        <img src="board_06_materials.jpg" class="zoomable" alt="06 summary">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION C: ART MATERIALS -->
+  <h2 id="sec-materials" class="sec-t">① 上司送付アート6作品の「絵そのもの」抽出 ＆ 背景補完</h2>
+  <div class="card">
+    <div class="wb-row">
+      <div>
+        <span class="badge b-blue">現場寸法ホワイトボード（20261216_174221.jpg 正立化）</span>
+        <p class="sub" style="margin-top:6px;">
+          ・床／天井：幅 <strong>622cm</strong> × 全長 <strong>811cm</strong>（電卓スクショ <code>550 + 261 = 811</code> より客席 550cm＋厨房側 261cm）<br>
+          ・2窓壁面：腰壁上高さ <strong>235cm</strong> ／ 引き違い窓 <strong>161×111cm</strong> × 2 ／ 2窓の間 <strong>幅 200cm × 高 235cm</strong>
+        </p>
+      </div>
+      <img src="materials_clean/REF_whiteboard_dimensions.jpg" class="zoomable" alt="whiteboard">
+    </div>
+  </div>
+  
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_01</span>
+          <h3>①『海の星 ～陽光の途～』（縦長ジンベエ＋マンタ＋ウミガメ）</h3>
+          <p class="sub">天井全面(811cm)または客席側(550cm)の縦長アート筆頭候補</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINEスクショ (1797411116474.jpg)</div>
+          <img src="thumbs/line_1797411116474.jpg" class="zoomable" alt="src">
+        </div>
+        
+        <div class="img-box after">
+          <div class="tag t-green">抽出・補完済み：Web額縁・余白除去 純粋原画</div>
+          <img src="materials_clean/MAT_01_sunlight_path_pure.png" class="zoomable" alt="MAT_01">
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_02</span>
+          <h3>②『海の星 ～翠玉飛翼～』（菱形マンタ ＋ 青壁紙分離レイヤー）</h3>
+          <p class="sub">窓の間(200×235cm)用：額縁 / フチなし / 青壁紙＋サイズ可変マンタの全形態を実装</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINEスマホスクショ (1797411120178.png)</div>
+          <img src="thumbs/line_1797411120178.jpg" class="zoomable" alt="src">
+        </div>
+        <div class="manta-5grid">
+            <div class="v-item">
+              <div class="tag t-amber">① 白菱形額縁 透過PNG</div>
+              <img src="materials_clean/MAT_02a_manta_diamond_framed.png" class="zoomable checker" alt="① 白菱形額縁 透過PNG">
+            </div>
+            
+            <div class="v-item">
+              <div class="tag t-amber">② フチなし菱形 透過PNG</div>
+              <img src="materials_clean/MAT_02b_manta_diamond_borderless.png" class="zoomable checker" alt="② フチなし菱形 透過PNG">
+            </div>
+            
+            <div class="v-item">
+              <div class="tag t-amber">③ 青海背景 3:4壁紙パネル</div>
+              <img src="materials_clean/MAT_02c_manta_blue_wallpaper_panel.jpg" class="zoomable" alt="③ 青海背景 3:4壁紙パネル">
+            </div>
+            
+            <div class="v-item">
+              <div class="tag t-amber">④ 青海ベース壁紙(マンタ無)</div>
+              <img src="materials_clean/MAT_02d_ocean_wallpaper_bg.jpg" class="zoomable" alt="④ 青海ベース壁紙(マンタ無)">
+            </div>
+            
+            <div class="v-item">
+              <div class="tag t-amber">⑤ 独立サイズ用マンタ透過</div>
+              <img src="materials_clean/MAT_02e_manta_circle_soft.png" class="zoomable checker" alt="⑤ 独立サイズ用マンタ透過">
+            </div>
+            </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_03</span>
+          <h3>③『海の星 ～翡翠の園～』（横長ツインイルカ）</h3>
+          <p class="sub">明るい白〜水色基調。横長壁面・カウンター腰壁・天井サブ候補</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINEスマホスクショ (1797411123900.jpg)</div>
+          <img src="thumbs/line_1797411123900.jpg" class="zoomable" alt="src">
+        </div>
+        
+        <div class="img-box after">
+          <div class="tag t-green">抽出・補完済み：額縁・余白除去 純粋原画</div>
+          <img src="materials_clean/MAT_03_jade_garden_pure.png" class="zoomable" alt="MAT_03">
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_04</span>
+          <h3>④ 読谷村立図書館壁画（爽やか水色ジンベエザメ壁画）</h3>
+          <p class="sub">本棚写真 → 施工図面から抽出しCAD線・人物シルエットをAI消去＆水色補完</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINE図書館写真 (1797411127521.jpg)</div>
+          <img src="thumbs/line_1797411127521.jpg" class="zoomable" alt="src">
+        </div>
+        
+        <div class="img-box after">
+          <div class="tag t-green">抽出・補完済み：CAD線・人物除去 16:9純粋壁画</div>
+          <img src="materials_clean/MAT_04_whale_shark_day_mural_clean.jpg" class="zoomable" alt="MAT_04">
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_05</span>
+          <h3>⑤『満月の宮殿』（満月・夜空・赤珊瑚・ジンベエザメ）</h3>
+          <p class="sub">机上ビニール反射＆斜め写真 → 正面歪み・反射ゼロの公式原画抽出</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINE斜めプリント写真 (1797411131374.jpg)</div>
+          <img src="thumbs/line_1797411131374.jpg" class="zoomable" alt="src">
+        </div>
+        
+        <div class="img-box after">
+          <div class="tag t-green">抽出・補完済み：反射・傾きゼロ 純粋原画</div>
+          <img src="materials_clean/MAT_05_full_moon_pure.png" class="zoomable" alt="MAT_05">
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge b-green">MAT_06</span>
+          <h3>⑥『青い世界』（カフェタペストリー同モチーフ横長壁画）</h3>
+          <p class="sub">客・椅子写り込みカフェ写真 → 障害物ゼロの純粋横長原画抽出</p>
+        </div>
+      </div>
+      <div class="mat-grid">
+        <div class="img-box">
+          <div class="tag t-red">送付元：LINEカフェ写真 (1797411134496.jpg)</div>
+          <img src="thumbs/line_1797411134496.jpg" class="zoomable" alt="src">
+        </div>
+        
+        <div class="img-box after">
+          <div class="tag t-green">抽出・補完済み：人物・椅子ゼロ 純粋原画</div>
+          <img src="materials_clean/MAT_06_blue_world_pure.png" class="zoomable" alt="MAT_06">
+        </div>
+        
+      </div>
+    </div>
+    
+
+  <!-- SECTION D: ALL 26 CATALOG -->
+  <h2 id="sec-catalog" class="sec-t">④ 全26枚の完全仕分け（選択しなかった14枚＋不採用理由・参考原画）</h2>
+  <h3 class="sub-h">LINE受信から除外（6枚）</h3><div class="excl-grid">
+        <div class="excl-card">
+          <img src="thumbs/line_1797407566282.jpg" class="zoomable" alt="1797407566282.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797407566282.jpg <span>(1080×1920)</span></div>
+            <div class="excl-rs">2mコンベックス（メジャー）手持ち写真のため、内装・アート素材の対象外</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/line_1797411083204.jpg" class="zoomable" alt="1797411083204.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797411083204.jpg <span>(1108×1477)</span></div>
+            <div class="excl-rs">LINE低画質圧縮の天井見上げ（同一構図の12MP版『BASE_03: 173026』を採用）</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/line_1797411087297.jpg" class="zoomable" alt="1797411087297.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797411087297.jpg <span>(4032×3024)</span></div>
+            <div class="excl-rs">手前の巨大段ボール山が右壁と窓を遮蔽し、右端に赤い指ボケ写り込みあり</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/line_1797411091722.jpg" class="zoomable" alt="1797411091722.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797411091722.jpg <span>(3024×4032(正立))</span></div>
+            <div class="excl-rs">BASE_02と同構図だが右窓に作業員の方が写り込んでいるため、無人の『BASE_02』を採用</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/line_1797411102785.jpg" class="zoomable" alt="1797411102785.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797411102785.jpg <span>(1108×1477)</span></div>
+            <div class="excl-rs">1797411083204.jpgの重複LINE圧縮版（『BASE_03』の12MP版で代替）</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/line_1797411111068.jpg" class="zoomable" alt="1797411111068.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">1797411111068.jpg <span>(1108×1477)</span></div>
+            <div class="excl-rs">LINE低画質圧縮かつ右上に指影が写り込んでいるため除外</div>
+          </div>
+        </div>
+        </div><h3 class="sub-h">Galaxy S23 17:00以降から除外（8枚）</h3><div class="excl-grid">
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_172935.jpg" class="zoomable" alt="20261216_172935.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_172935.jpg <span>(4000×3000)</span></div>
+            <div class="excl-rs">『BASE_05 (172934)』と同一アングル連写のため代表1枚に集約</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_172947.jpg" class="zoomable" alt="20261216_172947.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_172947.jpg <span>(4000×3000)</span></div>
+            <div class="excl-rs">『BASE_05 (172934)』と同一アングル連写のため集約</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_172949.jpg" class="zoomable" alt="20261216_172949.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_172949.jpg <span>(4000×3000)</span></div>
+            <div class="excl-rs">『BASE_05 (172934)』と同一アングル連写のため集約</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_172951.jpg" class="zoomable" alt="20261216_172951.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_172951.jpg <span>(4000×3000)</span></div>
+            <div class="excl-rs">『BASE_05 (172934)』と同一アングル連写のため集約</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_173048.jpg" class="zoomable" alt="20261216_173048.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_173048.jpg <span>(3000×4000(正立))</span></div>
+            <div class="excl-rs">『BASE_04 (173059)』の直前カットでやや暗いため、明るい『BASE_04』を優先</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_173303.jpg" class="zoomable" alt="20261216_173303.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_173303.jpg <span>(3000×4000(正立))</span></div>
+            <div class="excl-rs">左上隅に大きな黒い指影が写り込んでいるため除外</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_20261216_173306.jpg" class="zoomable" alt="20261216_173306.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">20261216_173306.jpg <span>(3000×4000(正立))</span></div>
+            <div class="excl-rs">左上隅に大きな黒い指影が写り込んでいるため除外</div>
+          </div>
+        </div>
+        
+        <div class="excl-card">
+          <img src="thumbs/gal_Screenshot_20261216_172303_Google.jpg" class="zoomable" alt="Screenshot_20261216_172303_Google.jpg">
+          <div class="excl-meta">
+            <div class="excl-fn">Screenshot_20261216_172303_Google.jpg <span>(1080×2340)</span></div>
+            <div class="excl-rs">Google電卓（550＋261＝811）スクショ。天井寸法の内訳把握に活用済み</div>
+          </div>
+        </div>
+        </div>
+  <h3 class="sub-h">参考：前回会話（Hotel And Izakaya Renovation Planning）より参照可能な与儀勝之氏その他原画</h3>
+  <div class="excl-grid">
+    <div class="excl-card">
+      <img src="yogi_extra_refs/p3307_deepsea_whale_0.jpg" class="zoomable" alt="海の星 - 深海の舞 -（円環ツインザトウクジラ）">
+      <div class="excl-meta">
+        <div class="excl-fn">海の星 - 深海の舞 -（円環ツインザトウクジラ）</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    
+    <div class="excl-card">
+      <img src="yogi_extra_refs/p730_whale_sea_0.jpg" class="zoomable" alt="クジラと海（横長クジラ＋サンゴ）">
+      <div class="excl-meta">
+        <div class="excl-fn">クジラと海（横長クジラ＋サンゴ）</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    
+    <div class="excl-card">
+      <img src="yogi_extra_refs/p1442_whale_0.jpg" class="zoomable" alt="クジラ単体（横長パノラマ・白地）">
+      <div class="excl-meta">
+        <div class="excl-fn">クジラ単体（横長パノラマ・白地）</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    
+    <div class="excl-card">
+      <img src="yogi_extra_refs/p2883_shining_waves_0.jpg" class="zoomable" alt="輝く波（青基調・海面アート）">
+      <div class="excl-meta">
+        <div class="excl-fn">輝く波（青基調・海面アート）</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    
+    <div class="excl-card">
+      <img src="yogi_extra_refs/p4684_moonlight_palace_0.jpg" class="zoomable" alt="月光の宮殿（夜海ジンベエ）">
+      <div class="excl-meta">
+        <div class="excl-fn">月光の宮殿（夜海ジンベエ）</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    
+    <div class="excl-card">
+      <img src="yogi_extra_refs/airport_2894_0.jpg" class="zoomable" alt="那覇空港 バックライト天井施工参考">
+      <div class="excl-meta">
+        <div class="excl-fn">那覇空港 バックライト天井施工参考</div>
+        <div class="excl-rs">前回会話（与儀勝之コラボ refs）より参照可能な公式高画質原画</div>
+      </div>
+    </div>
+    </div>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'">
+  <div class="lb-close">タップ / ESC で閉じる</div>
+  <img id="lbImg" src="" alt="zoom">
+</div>
+
+<script>
+// ==================== ASSET LOADER ====================
+const ASSET_PATHS = {
+  BLANK_01: 'blank_interiors/BLANK_01_window_wall.jpg',
+  BLANK_02: 'blank_interiors/BLANK_02_room_vertical.jpg',
+  BLANK_03: 'blank_interiors/BLANK_03_ceiling_wide.jpg',
+  BLANK_04: 'blank_interiors/BLANK_04_ceiling_vertical.jpg',
+  MAT_01: 'materials_clean/MAT_01_sunlight_path_pure.png',
+  MAT_02a: 'materials_clean/MAT_02a_manta_diamond_framed.png',
+  MAT_02b: 'materials_clean/MAT_02b_manta_diamond_borderless.png',
+  MAT_02c: 'materials_clean/MAT_02c_manta_blue_wallpaper_panel.jpg',
+  MAT_02d: 'materials_clean/MAT_02d_ocean_wallpaper_bg.jpg',
+  MAT_02e: 'materials_clean/MAT_02e_manta_circle_soft.png',
+  MAT_03: 'materials_clean/MAT_03_jade_garden_pure.png',
+  MAT_04: 'materials_clean/MAT_04_whale_shark_day_mural_clean.jpg',
+  MAT_05: 'materials_clean/MAT_05_full_moon_pure.png',
+  MAT_06: 'materials_clean/MAT_06_blue_world_pure.png',
+  p3307: 'yogi_extra_refs/p3307_deepsea_whale_0.jpg',
+};
+
+const IMGS = {};
+let loadedCount = 0;
+const totalAssets = Object.keys(ASSET_PATHS).length;
+Object.entries(ASSET_PATHS).forEach(([k, src]) => {
+  const im = new Image();
+  im.onload = () => { loadedCount++; renderSim(); };
+  im.src = src;
+  IMGS[k] = im;
+});
+
+// ==================== STATE ====================
+const S = {
+  tab: 'window',       // 'window' | 'ceiling' | 'dual'
+  wMode: 'between_blue', // 'frame' | 'borderless' | 'between_blue' | 'full_blue'
+  wArt: 'manta_auto',
+  wSizeCm: 145,
+  wX: 0.5525,          // normalized center X on BLANK_01
+  wY: 0.5303,          // normalized center Y on BLANK_01
+  wRot: 0,
+  wOp: 96,
+  cBg: 'BLANK_04',     // 'BLANK_04' | 'BLANK_03'
+  cCutMode: '550',     // '550' | '811'
+  cCutCm: 550,
+  cArt: 'MAT_01',
+  cScale: 92,
+  cU: 0.50,            // UV center X on ceiling (0..1)
+  cV: 0.50,            // UV center Y inside active ceiling zone (0..1)
+  cRot: 0,
+  cBlend: true,
+  showGuide: true,
+  dualTarget: 'ceil',  // 'ceil' | 'win'
+  dWinX: 0.188,
+  dWinY: 0.610,
+};
+
+// Restore from URL hash if present
+try {
+  if (location.hash.startsWith('#s=')) {
+    const raw = decodeURIComponent(location.hash.slice(3));
+    const parsed = JSON.parse(atob(raw));
+    Object.assign(S, parsed);
+  }
+} catch(e) {}
+
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+// ==================== GEOMETRY HELPERS ====================
+function lerp(a, b, t) { return a + (b - a) * t; }
+function lerpPt(p1, p2, t) { return [lerp(p1[0], p2[0], t), lerp(p1[1], p2[1], t)]; }
+function bilerp(tl, tr, br, bl, u, v) {
+  const top = lerpPt(tl, tr, u);
+  const bot = lerpPt(bl, br, u);
+  return lerpPt(top, bot, v);
+}
+
+// Draw an image mapped onto any 4-corner perspective quad via triangle subdivision
+function drawPerspectiveQuad(ctx, img, tl, tr, br, bl, gridN = 16, rotDeg = 0) {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  // Support 90/180/270 rotation by remapping UV source coordinates
+  function srcUV(u, v) {
+    if (rotDeg === 90)  return [v * iw, (1 - u) * ih];
+    if (rotDeg === 180) return [(1 - u) * iw, (1 - v) * ih];
+    if (rotDeg === 270) return [(1 - v) * iw, u * ih];
+    return [u * iw, v * ih];
+  }
+  function drawTri(p0, p1, p2, s0, s1, s2) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p0[0], p0[1]);
+    ctx.lineTo(p1[0], p1[1]);
+    ctx.lineTo(p2[0], p2[1]);
+    ctx.closePath();
+    ctx.clip();
+
+    const x0=s0[0], y0=s0[1], x1=s1[0], y1=s1[1], x2=s2[0], y2=s2[1];
+    const u0=p0[0], v0=p0[1], u1=p1[0], v1=p1[1], u2=p2[0], v2=p2[1];
+    const det = (x0*(y1-y2) - y0*(x1-x2) + (x1*y2 - x2*y1));
+    if (Math.abs(det) < 1e-6) { ctx.restore(); return; }
+    const a = (u0*(y1-y2) + u1*(y2-y0) + u2*(y0-y1)) / det;
+    const b = (v0*(y1-y2) + v1*(y2-y0) + v2*(y0-y1)) / det;
+    const c = (u0*(x2-x1) + u1*(x0-x2) + u2*(x1-x0)) / det;
+    const d = (v0*(x2-x1) + v1*(x0-x2) + v2*(x1-x0)) / det;
+    const e = (u0*(x1*y2 - x2*y1) + u1*(x2*y0 - x0*y2) + u2*(x0*y1 - x1*y0)) / det;
+    const f = (v0*(x1*y2 - x2*y1) + v1*(x2*y0 - x0*y2) + v2*(x0*y1 - x1*y0)) / det;
+    ctx.transform(a, b, c, d, e, f);
+    ctx.drawImage(img, 0, 0);
+    ctx.restore();
+  }
+
+  for (let iy = 0; iy < gridN; iy++) {
+    const v0 = iy / gridN, v1 = (iy + 1) / gridN;
+    for (let ix = 0; ix < gridN; ix++) {
+      const u0 = ix / gridN, u1 = (ix + 1) / gridN;
+      const p00 = bilerp(tl, tr, br, bl, u0, v0);
+      const p10 = bilerp(tl, tr, br, bl, u1, v0);
+      const p11 = bilerp(tl, tr, br, bl, u1, v1);
+      const p01 = bilerp(tl, tr, br, bl, u0, v1);
+      const s00 = srcUV(u0, v0), s10 = srcUV(u1, v0), s11 = srcUV(u1, v1), s01 = srcUV(u0, v1);
+      drawTri(p00, p10, p11, s00, s10, s11);
+      drawTri(p00, p11, p01, s00, s11, s01);
+    }
+  }
+}
+
+function clipPoly(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+  ctx.closePath();
+  ctx.clip();
+}
+
+// ==================== RENDER TAB 1: WINDOW WALL ====================
+function renderWindowTab() {
+  const bg = IMGS.BLANK_01;
+  if (!bg || !bg.complete || !bg.naturalWidth) return;
+  const W = 1152, H = 864;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(bg, 0, 0, W, H);
+
+  // Calibrated zones on BLANK_01 (px):
+  // Left window: x=37.41%..48.52%, y=48.26%..58.33%
+  // Right window: x=61.98%..71.61%, y=49.07%..58.68%
+  // Between windows: x=48.52%..61.98% (13.46% = 200cm -> 1cm = 0.000673*W = 0.775px)
+  const pxPerCm = (0.1346 * W) / 200.0;
+  const betweenX1 = 0.4852 * W, betweenX2 = 0.6198 * W;
+  const betweenY1 = 0.4240 * H, betweenY2 = 0.6366 * H;
+  const wallPoly = [[0.122*W, 0.407*H], [0.801*W, 0.434*H], [0.803*W, 0.6366*H], [0.118*W, 0.6377*H]];
+
+  // Blue Wallpaper underlay
+  const bgTex = IMGS.MAT_02d;
+  if ((S.wMode === 'between_blue' || S.wMode === 'full_blue') && bgTex && bgTex.complete) {
+    ctx.save();
+    if (S.wMode === 'between_blue') {
+      ctx.beginPath();
+      ctx.rect(betweenX1, betweenY1, betweenX2 - betweenX1, betweenY2 - betweenY1);
+      ctx.clip();
+      ctx.globalAlpha = 0.94;
+      ctx.drawImage(bgTex, betweenX1 - 8, betweenY1 - 4, (betweenX2 - betweenX1) + 16, (betweenY2 - betweenY1) + 8);
+    } else {
+      clipPoly(ctx, wallPoly);
+      ctx.globalAlpha = 0.94;
+      ctx.drawImage(bgTex, 0.118*W, 0.405*H, 0.688*W, 0.235*H);
+    }
+    // Blend natural room lighting back slightly
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.22;
+    ctx.drawImage(bg, 0, 0, W, H);
+    ctx.restore();
+
+    // If full_blue, restore the two aluminum windows and outdoor trees cleanly!
+    if (S.wMode === 'full_blue') {
+      const lWin = [0.3741*W, 0.4826*H, (0.4852-0.3741)*W, (0.5833-0.4826)*H];
+      const rWin = [0.6198*W, 0.4907*H, (0.7161-0.6198)*W, (0.5868-0.4907)*H];
+      [lWin, rWin].forEach(r => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(r[0], r[1], r[2], r[3]);
+        ctx.clip();
+        ctx.drawImage(bg, 0, 0, W, H);
+        ctx.restore();
+      });
+    }
+  }
+
+  // Determine foreground art image
+  let artKey = S.wArt;
+  if (artKey === 'manta_auto') {
+    if (S.wMode === 'frame') artKey = 'MAT_02a';
+    else if (S.wMode === 'borderless') artKey = 'MAT_02b';
+    else artKey = 'MAT_02e';
+  }
+  const artImg = IMGS[artKey];
+  let drawW = S.wSizeCm * pxPerCm;
+  let drawH = drawW;
+  if (artImg && artImg.complete && artImg.naturalWidth) {
+    drawH = drawW * (artImg.naturalHeight / artImg.naturalWidth);
+    ctx.save();
+    ctx.translate(S.wX * W, S.wY * H);
+    ctx.rotate(S.wRot * Math.PI / 180);
+    ctx.globalAlpha = S.wOp / 100;
+    if (S.wMode === 'frame' || artKey === 'MAT_02a') {
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetX = 4;
+      ctx.shadowOffsetY = 6;
+    }
+    ctx.drawImage(artImg, -drawW/2, -drawH/2, drawW, drawH);
+    ctx.restore();
+  }
+
+  // Dimension guides
+  if (S.showGuide) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.strokeRect(betweenX1, betweenY1, betweenX2 - betweenX1, betweenY2 - betweenY1);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(betweenX1 + 4, betweenY1 - 24, 152, 20);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('窓の間 200 × 235 cm', betweenX1 + 10, betweenY1 - 10);
+    ctx.restore();
+  }
+
+  // Budget readout
+  const artWcm = Math.round(S.wSizeCm);
+  const artHcm = artImg && artImg.naturalWidth ? Math.round(S.wSizeCm * (artImg.naturalHeight / artImg.naturalWidth)) : artWcm;
+  const artArea = ((artWcm / 100) * (artHcm / 100)).toFixed(2);
+  let wallPaperArea = '0 ㎡（アート単体施工）';
+  if (S.wMode === 'between_blue') wallPaperArea = '4.70 ㎡（窓の間 2.00m × 2.35m）';
+  if (S.wMode === 'full_blue') wallPaperArea = '約 11.05 ㎡（正面壁 約14.62㎡ − 2窓 3.57㎡）';
+  const remW = Math.max(0, Math.round((200 - artWcm) / 2));
+  document.getElementById('budgetRows').innerHTML = `
+    <div class="b-row"><span>配置アート実寸</span><span class="b-val">幅 ${artWcm} cm × 高 ${artHcm} cm（${artArea} ㎡）</span></div>
+    <div class="b-row"><span>青壁紙ベース施工面積</span><span class="b-val">${wallPaperArea}</span></div>
+    <div class="b-row"><span>左右の窓枠からの余白目安</span><span class="b-val">各 約 ${remW} cm</span></div>
+    <div class="b-row"><span>対象壁面ゾーン</span><span class="b-val">2窓の間（幅 200cm × 高 235cm）</span></div>
+  `;
+}
+
+// ==================== RENDER TAB 2: CEILING ====================
+function getCeilingConfig(bgKey) {
+  if (bgKey === 'BLANK_03') {
+    return {
+      W: 1152, H: 864,
+      img: IMGS.BLANK_03,
+      quad: [[0.00*1152, 0.00*864], [0.99*1152, 0.00*864], [0.650*1152, 0.845*864], [0.355*1152, 0.825*864]],
+      clip: [[0,0], [1152,0], [1152,0.28*864], [0.858*1152,0.45*864], [0.92*1152,0.53*864], [0.650*1152,0.845*864], [0.355*1152,0.825*864], [0,0.40*864]],
+    };
+  }
+  return {
+    W: 864, H: 1152,
+    img: IMGS.BLANK_04,
+    quad: [[0.00*864, 0.140*1152], [0.99*864, 0.172*1152], [0.715*864, 0.840*1152], [0.245*864, 0.835*1152]],
+    clip: [[0,0.140*1152], [864,0.172*1152], [864,0.35*1152], [0.925*864,0.415*1152], [0.97*864,0.455*1152], [0.715*864,0.840*1152], [0.245*864,0.835*1152], [0,0.565*1152]],
+  };
+}
+
+function renderCeilingOnQuad(cfg, artImg, cutCm, scalePct, uCenter, vCenter, rotDeg, useBlend, showGuide) {
+  const [TL, TR, BR, BL] = cfg.quad;
+  // v=0 is near kitchen soffit, v=1 is far back wall.
+  // Cut is measured from back wall (v=1) forward: v_start = 1.0 - (cutCm / 811.0)
+  const vCut = Math.max(0, Math.min(0.65, 1.0 - (cutCm / 811.0)));
+
+  // Active ceiling quad (from vCut to 1.0)
+  const actTL = lerpPt(TL, BL, vCut);
+  const actTR = lerpPt(TR, BR, vCut);
+  const actBR = BR;
+  const actBL = BL;
+
+  // Map artwork sub-quad inside active ceiling zone based on scalePct and uCenter/vCenter
+  const wFrac = scalePct / 100.0;
+  // Keep aspect ratio reasonable in physical room coordinates (width 622cm, active length cutCm)
+  let hFrac = 0.92;
+  if (artImg && artImg.complete && artImg.naturalWidth) {
+    const isRot90 = (rotDeg === 90 || rotDeg === 270);
+    const imgAR = isRot90 ? (artImg.naturalHeight / artImg.naturalWidth) : (artImg.naturalWidth / artImg.naturalHeight);
+    const physWcm = 622.0 * wFrac;
+    const physHcm = physWcm / imgAR;
+    hFrac = Math.min(1.05, physHcm / cutCm);
+  }
+  const u0 = uCenter - wFrac * 0.5, u1 = uCenter + wFrac * 0.5;
+  const v0 = vCenter - hFrac * 0.5, v1 = vCenter + hFrac * 0.5;
+
+  const qTL = bilerp(actTL, actTR, actBR, actBL, u0, v0);
+  const qTR = bilerp(actTL, actTR, actBR, actBL, u1, v0);
+  const qBR = bilerp(actTL, actTR, actBR, actBL, u1, v1);
+  const qBL = bilerp(actTL, actTR, actBR, actBL, u0, v1);
+
+  ctx.save();
+  clipPoly(ctx, cfg.clip);
+  // Also clip by the cut line (actTL..actTR..BR..BL) so nothing bleeds into kitchen side
+  clipPoly(ctx, [actTL, actTR, actBR, actBL]);
+  ctx.globalAlpha = 0.93;
+  drawPerspectiveQuad(ctx, artImg, qTL, qTR, qBR, qBL, 14, rotDeg);
+  if (useBlend && cfg.img) {
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.25;
+    ctx.drawImage(cfg.img, 0, 0, cfg.W, cfg.H);
+  }
+  ctx.restore();
+
+  if (showGuide) {
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([9, 5]);
+    ctx.beginPath();
+    ctx.moveTo(actTL[0], actTL[1]);
+    ctx.lineTo(actTR[0], actTR[1]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const mx = (actTL[0] + actTR[0]) * 0.5;
+    const my = (actTL[1] + actTR[1]) * 0.5;
+    const kitchenCm = Math.round(811 - cutCm);
+    const label = cutCm >= 805
+      ? '全面施工（811 × 622 cm = 50.44㎡）'
+      : `▲ 厨房側 無地(${kitchenCm}cm) ｜ ▼ 客席側アート(${cutCm}cm)`;
+    ctx.font = 'bold 13px sans-serif';
+    const tw = ctx.measureText(label).width + 18;
+    ctx.fillStyle = 'rgba(120, 53, 15, 0.92)';
+    ctx.fillRect(mx - tw/2, my - 24, tw, 22);
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText(label, mx - tw/2 + 9, my - 8);
+    ctx.restore();
+  }
+
+  // Return estimated real-world dimensions
+  const physW = 622 * wFrac;
+  const physH = cutCm * hFrac;
+  return { physW, physH, zoneArea: (6.22 * (cutCm / 100)), artArea: (physW/100)*(physH/100) };
+}
+
+function renderCeilingTab() {
+  const cfg = getCeilingConfig(S.cBg);
+  if (!cfg.img || !cfg.img.complete || !cfg.img.naturalWidth) return;
+  if (canvas.width !== cfg.W || canvas.height !== cfg.H) { canvas.width = cfg.W; canvas.height = cfg.H; }
+  ctx.clearRect(0, 0, cfg.W, cfg.H);
+  ctx.drawImage(cfg.img, 0, 0, cfg.W, cfg.H);
+
+  const artImg = IMGS[S.cArt];
+  const m = renderCeilingOnQuad(cfg, artImg, S.cCutCm, S.cScale, S.cU, S.cV, S.cRot, S.cBlend, S.showGuide);
+
+  const kitchenCm = Math.round(811 - S.cCutCm);
+  const savedM2 = (50.44 - m.zoneArea).toFixed(2);
+  document.getElementById('budgetRows').innerHTML = `
+    <div class="b-row"><span>天井対象ゾーン</span><span class="b-val">${S.cCutCm >= 805 ? '天井全面' : '客席側カット'} ${ (S.cCutCm/100).toFixed(2) }m × 6.22m = ${m.zoneArea.toFixed(2)} ㎡</span></div>
+    <div class="b-row"><span>厨房・カウンター側（無地）</span><span class="b-val">${kitchenCm} cm × 622 cm（${savedM2} ㎡ 削減）</span></div>
+    <div class="b-row"><span>アートプリント実寸目安</span><span class="b-val">幅 約 ${Math.round(m.physW)} cm × 長 約 ${Math.round(m.physH)} cm（${m.artArea.toFixed(2)} ㎡）</span></div>
+  `;
+}
+
+// ==================== RENDER TAB 3: DUAL VIEW (BLANK_02) ====================
+function renderDualTab() {
+  const W = 864, H = 1152;
+  const bg = IMGS.BLANK_02;
+  if (!bg || !bg.complete || !bg.naturalWidth) return;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(bg, 0, 0, W, H);
+
+  // 1. Ceiling quad on BLANK_02
+  const ceilCfg = {
+    W, H, img: bg,
+    quad: [[0.00*W, 0.00*H], [1.00*W, 0.00*H], [0.715*W, 0.595*H], [0.350*W, 0.585*H]],
+    clip: [[0,0], [W,0], [W,0.38*H], [0.715*W,0.595*H], [0.350*W,0.585*H], [0,0.45*H]],
+  };
+  const ceilM = renderCeilingOnQuad(ceilCfg, IMGS[S.cArt], S.cCutCm, S.cScale, S.cU, S.cV, S.cRot, S.cBlend, S.showGuide);
+
+  // 2. Left-wall Between-Windows quad on BLANK_02 (x: 13.9%..23.8%, y: 47.0%..73.8%)
+  const wTL = [0.139*W, 0.480*H], wTR = [0.238*W, 0.532*H], wBR = [0.238*W, 0.728*H], wBL = [0.139*W, 0.736*H];
+  if (S.wMode === 'between_blue' || S.wMode === 'full_blue') {
+    ctx.save();
+    clipPoly(ctx, [wTL, wTR, wBR, wBL]);
+    drawPerspectiveQuad(ctx, IMGS.MAT_02d, wTL, wTR, wBR, wBL, 6, 0);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.25;
+    ctx.drawImage(bg, 0, 0, W, H);
+    ctx.restore();
+  }
+  const mImg = (S.wMode === 'frame') ? IMGS.MAT_02a : (S.wMode === 'borderless' ? IMGS.MAT_02b : IMGS.MAT_02e);
+  if (mImg && mImg.complete && mImg.naturalWidth) {
+    const frac = Math.min(1.15, S.wSizeCm / 200.0);
+    const du = frac * 0.46;
+    const dv = du * (200 / 235) * (mImg.naturalHeight / mImg.naturalWidth);
+    const cu = Math.max(0.1, Math.min(0.9, (S.dWinX - 0.139) / (0.238 - 0.139)));
+    const cv = Math.max(0.15, Math.min(0.85, (S.dWinY - 0.50) / 0.22));
+    const q0 = bilerp(wTL, wTR, wBR, wBL, cu - du, cv - dv);
+    const q1 = bilerp(wTL, wTR, wBR, wBL, cu + du, cv - dv);
+    const q2 = bilerp(wTL, wTR, wBR, wBL, cu + du, cv + dv);
+    const q3 = bilerp(wTL, wTR, wBR, wBL, cu - du, cv + dv);
+    drawPerspectiveQuad(ctx, mImg, q0, q1, q2, q3, 6, 0);
+  }
+
+  const winWallArea = (S.wMode === 'between_blue' || S.wMode === 'full_blue') ? 4.70 : ((S.wSizeCm/100)*(S.wSizeCm/100));
+  const totalArea = ceilM.artArea + winWallArea;
+  document.getElementById('budgetRows').innerHTML = `
+    <div class="b-row"><span>① 天井アート面積</span><span class="b-val">約 ${ceilM.artArea.toFixed(2)} ㎡（対象 ${ceilM.zoneArea.toFixed(2)}㎡）</span></div>
+    <div class="b-row"><span>② 左壁・窓の間施工面積</span><span class="b-val">${winWallArea.toFixed(2)} ㎡（マンタ実寸 ${S.wSizeCm}cm）</span></div>
+    <div class="b-row"><span>★ 2箇所 合計施工面積</span><span class="b-val">約 ${totalArea.toFixed(2)} ㎡</span></div>
+  `;
+}
+
+// ==================== MASTER RENDER & UI SYNC ====================
+function syncUI() {
+  ['window', 'ceiling', 'dual'].forEach(t => {
+    document.getElementById('tabBtn-' + t).classList.toggle('active', S.tab === t);
+    document.getElementById('ctrl-' + t).style.display = (S.tab === t) ? 'block' : 'none';
+  });
+  ['frame', 'borderless', 'between_blue', 'full_blue'].forEach(m => {
+    const el = document.getElementById('wm-' + m);
+    if (el) el.classList.toggle('active', S.wMode === m);
+  });
+  document.getElementById('wArtSel').value = S.wArt;
+  document.getElementById('wSizeRng').value = S.wSizeCm;
+  document.getElementById('wSizeLbl').textContent = S.wSizeCm + ' cm';
+  document.getElementById('wRotRng').value = S.wRot;
+  document.getElementById('wRotLbl').textContent = S.wRot + '°';
+  document.getElementById('wOpRng').value = S.wOp;
+  document.getElementById('wOpLbl').textContent = S.wOp + '%';
+  document.getElementById('wGuideBtn').classList.toggle('active', S.showGuide);
+
+  document.getElementById('cb-04').classList.toggle('active', S.cBg === 'BLANK_04');
+  document.getElementById('cb-03').classList.toggle('active', S.cBg === 'BLANK_03');
+  document.getElementById('cc-550').classList.toggle('active', S.cCutMode === '550');
+  document.getElementById('cc-811').classList.toggle('active', S.cCutMode === '811');
+  document.getElementById('cCutRng').value = S.cCutCm;
+  document.getElementById('cCutLbl').textContent = S.cCutCm + ' cm';
+  document.getElementById('cArtSel').value = S.cArt;
+  document.getElementById('cScaleRng').value = S.cScale;
+  document.getElementById('cScaleLbl').textContent = S.cScale + '%';
+  document.getElementById('cRotLbl').textContent = S.cRot + '°';
+  document.getElementById('cBlendBtn').classList.toggle('active', S.cBlend);
+  document.getElementById('cGuideBtn').classList.toggle('active', S.showGuide);
+
+  document.getElementById('dt-ceil').classList.toggle('active', S.dualTarget === 'ceil');
+  document.getElementById('dt-win').classList.toggle('active', S.dualTarget === 'win');
+  document.getElementById('dc-550').classList.toggle('active', S.cCutMode === '550');
+  document.getElementById('dc-811').classList.toggle('active', S.cCutMode === '811');
+  document.getElementById('dCeilRng').value = S.cScale;
+  document.getElementById('dCeilLbl').textContent = S.cScale + '%';
+  document.getElementById('dw-frame').classList.toggle('active', S.wMode === 'frame');
+  document.getElementById('dw-between_blue').classList.toggle('active', S.wMode !== 'frame');
+  document.getElementById('dWinRng').value = S.wSizeCm;
+  document.getElementById('dWinLbl').textContent = S.wSizeCm + ' cm';
+
+  const lbl = S.tab === 'window' ? '窓の間マンタ / 配置アート' : (S.tab === 'ceiling' ? '天井アート' : (S.dualTarget === 'ceil' ? '天井アート' : '左壁マンタ'));
+  document.getElementById('dragTargetLabel').textContent = '操作対象: ' + lbl;
+}
+
+function renderSim() {
+  syncUI();
+  if (S.tab === 'window') renderWindowTab();
+  else if (S.tab === 'ceiling') renderCeilingTab();
+  else renderDualTab();
+}
+
+function switchTab(t) { S.tab = t; renderSim(); }
+function setWinMode(m) { S.wMode = m; S.wArt = 'manta_auto'; renderSim(); }
+
+function runPreset(name) {
+  if (name === 'boss_manta_wall') {
+    S.tab = 'window'; S.wMode = 'between_blue'; S.wArt = 'manta_auto'; S.wSizeCm = 155; S.wX = 0.5525; S.wY = 0.5303; S.wRot = 0; S.wOp = 96;
+  } else if (name === 'boss_manta_frame') {
+    S.tab = 'window'; S.wMode = 'frame'; S.wArt = 'manta_auto'; S.wSizeCm = 138; S.wX = 0.5525; S.wY = 0.5303; S.wRot = 0; S.wOp = 98;
+  } else if (name === 'boss_fullwall_manta') {
+    S.tab = 'window'; S.wMode = 'full_blue'; S.wArt = 'manta_auto'; S.wSizeCm = 165; S.wX = 0.5525; S.wY = 0.5303; S.wRot = 0; S.wOp = 96;
+  } else if (name === 'boss_ceil_550') {
+    S.tab = 'ceiling'; S.cBg = 'BLANK_04'; S.cCutMode = '550'; S.cCutCm = 550; S.cArt = 'MAT_01'; S.cScale = 92; S.cU = 0.50; S.cV = 0.50; S.cRot = 0;
+  } else if (name === 'boss_ceil_811') {
+    S.tab = 'ceiling'; S.cBg = 'BLANK_04'; S.cCutMode = '811'; S.cCutCm = 811; S.cArt = 'MAT_01'; S.cScale = 94; S.cU = 0.50; S.cV = 0.50; S.cRot = 0;
+  } else if (name === 'boss_dual_combo') {
+    S.tab = 'dual'; S.cCutMode = '550'; S.cCutCm = 550; S.cArt = 'MAT_01'; S.cScale = 92; S.wMode = 'between_blue'; S.wSizeCm = 150; S.dWinX = 0.188; S.dWinY = 0.610;
+  }
+  renderSim();
+}
+
+// ==================== POINTER EVENTS (TOUCH + MOUSE) ====================
+let dragging = false;
+canvas.addEventListener('pointerdown', e => {
+  dragging = true;
+  canvas.setPointerCapture(e.pointerId);
+  handleDrag(e);
+});
+canvas.addEventListener('pointermove', e => { if (dragging) handleDrag(e); });
+canvas.addEventListener('pointerup', e => { dragging = false; });
+canvas.addEventListener('pointercancel', e => { dragging = false; });
+
+function handleDrag(e) {
+  const rect = canvas.getBoundingClientRect();
+  const nx = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+  const ny = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / rect.height));
+  if (S.tab === 'window') {
+    S.wX = nx; S.wY = ny;
+  } else if (S.tab === 'ceiling') {
+    S.cU = Math.max(0.20, Math.min(0.80, nx));
+    S.cV = Math.max(0.20, Math.min(0.80, ny));
+  } else {
+    if (S.dualTarget === 'ceil') {
+      S.cU = Math.max(0.20, Math.min(0.80, nx));
+      S.cV = Math.max(0.20, Math.min(0.80, ny));
+    } else {
+      S.dWinX = Math.max(0.14, Math.min(0.24, nx));
+      S.dWinY = Math.max(0.50, Math.min(0.72, ny));
+    }
+  }
+  renderSim();
+}
+
+// ==================== SHARE URL & PNG EXPORT ====================
+function copyShareUrl() {
+  const encoded = encodeURIComponent(btoa(JSON.stringify(S)));
+  const url = location.href.split('#')[0] + '#s=' + encoded;
+  history.replaceState(null, '', '#s=' + encoded);
+  navigator.clipboard?.writeText(url).catch(() => {});
+  const t = document.getElementById('toast');
+  t.style.display = 'inline-block';
+  setTimeout(() => t.style.display = 'none', 3200);
+}
+
+function exportPng() {
+  const out = document.createElement('canvas');
+  const cw = canvas.width, ch = canvas.height;
+  out.width = cw; out.height = ch + 64;
+  const octx = out.getContext('2d');
+  octx.drawImage(canvas, 0, 0);
+  octx.fillStyle = '#0f172a';
+  octx.fillRect(0, ch, cw, 64);
+  octx.fillStyle = '#f8fafc';
+  octx.font = 'bold 18px sans-serif';
+  const rows = Array.from(document.querySelectorAll('#budgetRows .b-row')).map(r => r.innerText.replace(/\n/g, ': ')).slice(0, 2).join('  ｜  ');
+  octx.fillText('与儀勝之氏アート レイアウト検討モック', 18, ch + 26);
+  octx.fillStyle = '#fde68a';
+  octx.font = '15px sans-serif';
+  octx.fillText(rows, 18, ch + 50);
+  const a = document.createElement('a');
+  a.download = `izakaya_layout_${S.tab}.png`;
+  a.href = out.toDataURL('image/png');
+  a.click();
+}
+
+// ==================== WIPE COMPARE & LIGHTBOX ====================
+function toggleWipe(code) {
+  const side = document.getElementById('side-' + code);
+  const wipe = document.getElementById('wipe-' + code);
+  const showWipe = wipe.style.display === 'none';
+  wipe.style.display = showWipe ? 'block' : 'none';
+  side.style.display = showWipe ? 'none' : 'grid';
+  if (showWipe) setWipe(code, 50);
+}
+function setWipe(code, val) {
+  const stage = document.querySelector(`[data-wipe="${code}"]`);
+  const box = stage.querySelector('.wipe-before-box');
+  const line = stage.querySelector('.wipe-line');
+  const afterImg = stage.querySelector('.wipe-after');
+  const beforeImg = box.querySelector('img');
+  beforeImg.style.width = afterImg.clientWidth + 'px';
+  box.style.width = val + '%';
+  line.style.left = val + '%';
+}
+
+document.querySelectorAll('.zoomable').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+});
+
+window.addEventListener('load', renderSim);
+</script>
+</body>
+</html>
